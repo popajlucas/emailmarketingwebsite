@@ -2,15 +2,15 @@ import { copyFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
-import { studies } from "./src/data";
+import { legacyRedirects } from "./src/config";
+import { legalPages } from "./src/content/legal";
+import { sampleStudies } from "./src/content/samples";
 
 const pages = [
-  "process",
   "work",
-  "about",
-  "careers",
-  "contact",
-  ...studies.map((study) => `work/${study.slug}`),
+  ...sampleStudies.map((study) => `work/${study.slug}`),
+  ...Object.keys(legalPages).map((page) => `legal/${page}`),
+  ...legacyRedirects.map((route) => route.from.slice(1)),
 ];
 
 function publishablePages(): Plugin {

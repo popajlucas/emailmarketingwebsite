@@ -1,143 +1,188 @@
 import { Link } from "react-router-dom";
-import { BannedWall, Label } from "../components/Bits";
-import { EmailMock } from "../components/EmailMock";
-import { Marquee } from "../components/Marquee";
-import { complaints, marquee, services, studies, studio } from "../data";
-
-const quotes = [studies[1], studies[2], studies[6]];
+import { BookingCalendar } from "../components/Booking";
+import { ClientLockup } from "../components/Clients";
+import { EmailArt } from "../components/Emails";
+import { LogoMark } from "../components/Logo";
+import { BookButton, CopySlot, SampleFlag, Shear } from "../components/ui";
+import { sampleStudies } from "../content/samples";
 
 export function Home() {
-  const feature = studies[0];
+  const feature = sampleStudies[0];
+  const rest = sampleStudies.slice(1);
+  if (!feature) return null;
 
   return (
     <>
-      <section className="hero">
-        <div className="hero-copy">
-          <Label index="01">Ecommerce email</Label>
-          <h1 className="display">
-            The second purchase should be <em>cheaper.</em>
-          </h1>
-          <p className="lede">
-            {studio.legal} works with ecommerce brands, most of them already doing six to
-            nine figures. We lower acquisition cost by selling to a list you own, get more
-            from the traffic you already paid for, and turn one-time buyers into repeat
-            customers. The ads stay on. They stop having to do every order.
-          </p>
-          <div className="hero-actions">
-            <Link className="btn" to="/work">
-              See the programs
-            </Link>
-            <Link className="btn btn-ghost" to="/contact">
-              Tell us about the store
-            </Link>
+      <section className="band band-ink hero" id="top">
+        <div className="container hero-grid">
+          <div>
+            <p className="eyebrow">Dobrevo Emails</p>
+            <h1 className="display" data-copy-slot="hero-headline">
+              <span className="copy-slot-kicker">Supplied copy</span>
+              Hero headline
+            </h1>
+            <CopySlot id="hero-body" label="Hero supporting paragraph" />
+            <div className="actions">
+              <BookButton />
+              <Link className="btn btn-secondary" to="/#case-studies">
+                Case studies
+              </Link>
+            </div>
           </div>
-          <p className="taking">{studio.taking}</p>
-          <p className="niches">{studio.niches.join("  /  ")}</p>
-        </div>
-        <EmailMock />
-      </section>
-
-      <Marquee items={marquee} />
-
-      <section className="section">
-        <Label index="02">The diagnosis</Label>
-        <h2>Three reasons acquisition cost stays high.</h2>
-        <div className="split-3">
-          {complaints.map((item) => (
-            <article key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </article>
-          ))}
+          <div className="hero-art" aria-hidden="true">
+            <LogoMark className="hero-mark" />
+            <div className="mail-stack">
+              {sampleStudies.map((study) => (
+                <EmailArt key={study.slug} id={study.brandId} brand={study.brand} subject={study.subject} />
+              ))}
+            </div>
+          </div>
         </div>
       </section>
+      <Shear fill="var(--bone)" />
 
-      <section className="section rule-top">
-        <Label index="03">The practice</Label>
-        <h2>What we put to work.</h2>
-        <div className="service-list">
-          {services.map((service) => (
-            <article key={service.index} className="service-row">
-              <span>{service.index}</span>
-              <h3>{service.title}</h3>
-              <p>{service.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="feature">
-        <div className="feature-copy">
-          <Label>The point</Label>
-          <p className="feature-stat">{feature.stat}</p>
-          <p className="feature-label">{feature.statLabel}</p>
-          <h2>
-            {feature.client}
-            <em> {feature.campaign}</em>
-          </h2>
-          <p>{feature.summary}</p>
-          <p className="subject-pill">{feature.excerpt.subject}</p>
-          <Link className="btn" to={`/work/${feature.slug}`}>
-            Open this program
-          </Link>
-        </div>
-        <div className="feature-side">
-          <span className="stamp">Opened</span>
-          <ul className="mini-stats">
-            {studies.slice(1, 4).map((study) => (
-              <li key={study.slug}>
-                <strong>{study.stat}</strong>
-                <span>{study.client}</span>
-              </li>
+      <section className="band band-bone" id="showcase">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow">Showcase</p>
+            <h2 className="display display-sm" data-copy-slot="showcase-heading">
+              <span className="copy-slot-kicker">Supplied copy</span>
+              Showcase heading
+            </h2>
+            <CopySlot id="showcase-body" label="Credibility bridge" />
+          </div>
+          <div className="mail-row">
+            {sampleStudies.map((study) => (
+              <EmailArt key={study.slug} id={study.brandId} brand={study.brand} subject={study.subject} />
             ))}
-          </ul>
+          </div>
+          <div className="logo-row">
+            <p>
+              <SampleFlag>Sample brands</SampleFlag>
+              Demonstration names for layout. Not Dobrevo Emails clients.
+            </p>
+            <ul>
+              {sampleStudies.map((study) => (
+                <li key={study.slug}>
+                  <ClientLockup id={study.brandId} />
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section className="section">
-        <Label index="04">In the inbox</Label>
-        <h2>Notes we would actually send.</h2>
-        <div className="quotes">
-          {quotes.map((study) => (
-            <figure key={study.slug} className="quote-card">
-              <header>
-                <p>
-                  <span>From</span> Dobrevo
-                </p>
-                <p>
-                  <span>Re</span> {study.client}
-                </p>
-              </header>
-              <blockquote>{study.excerpt.body.split("\n\n")[0]}</blockquote>
-              <figcaption>
-                <Link to={`/work/${study.slug}`}>Open {study.client}</Link>
-              </figcaption>
-            </figure>
-          ))}
+      <section className="band band-white" id="philosophy">
+        <div className="container split">
+          <div>
+            <p className="eyebrow">The practice</p>
+            <h2>Our Philosophy</h2>
+            <CopySlot id="philosophy-body" label="Philosophy" />
+            <BookButton />
+          </div>
+          <div className="philosophy-art" aria-hidden="true">
+            <LogoMark className="philosophy-mark" />
+            <span />
+          </div>
+        </div>
+      </section>
+      <Shear fill="var(--ink)" flip />
+
+      <section className="band band-ink services" id="services">
+        <div className="container split">
+          <div>
+            <p className="eyebrow">Services</p>
+            <h2>
+              What We Offer — <em>Email Marketing</em>
+            </h2>
+            <CopySlot id="services-body" label="The offer" />
+            <BookButton />
+          </div>
+          <div className="offer-panel">
+            <p className="offer-word">Email</p>
+            <CopySlot id="services-aside" label="What sits beside the offer" />
+          </div>
+        </div>
+      </section>
+      <Shear fill="var(--bone)" />
+
+      <section className="band band-bone" id="why">
+        <div className="container split split-start">
+          <div>
+            <p className="eyebrow">The difference</p>
+            <h2>Why Dobrevo Emails</h2>
+          </div>
+          <CopySlot id="why-body" label="Why Dobrevo" />
         </div>
       </section>
 
-      <section className="section rule-top">
-        <Label index="05">House rules</Label>
-        <h2>A short list of lines we will not send.</h2>
-        <p className="lede narrow">
-          Click any line. The note is what we would write in the margin of a flow that is
-          still a template.
-        </p>
-        <BannedWall />
+      <section className="band band-white" id="case-studies">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow">Work</p>
+            <h2>Case Studies</h2>
+            <CopySlot id="cases-intro" label="Case study introduction" />
+          </div>
+          <Link className="study-feature" to={`/work/${feature.slug}`}>
+            <div>
+              <SampleFlag />
+              <p className="eyebrow">{feature.sector}</p>
+              <h3>{feature.brand}</h3>
+              <p className="study-title">{feature.title}</p>
+            </div>
+            <div>
+              <p className="study-metric">{feature.metric}</p>
+              <p>{feature.metricLabel}</p>
+              <p className="study-more">View sample</p>
+            </div>
+          </Link>
+          <div className="study-grid">
+            {rest.map((study) => (
+              <Link key={study.slug} className="study-card" to={`/work/${study.slug}`}>
+                <SampleFlag />
+                <p className="eyebrow">{study.sector}</p>
+                <h3>{study.brand}</h3>
+                <p className="study-title">{study.title}</p>
+                <p className="study-metric">{study.metric}</p>
+                <p>{study.metricLabel}</p>
+                <p className="study-more">View sample</p>
+              </Link>
+            ))}
+          </div>
+          <p className="section-link">
+            <Link to="/work">Open the case study directory</Link>
+          </p>
+        </div>
       </section>
+      <Shear fill="var(--ink)" flip />
 
-      <section className="closer">
-        <h2>
-          Bring us the flow that is still a <em>template.</em>
-        </h2>
-        <p>
-          Tell us the store, what a customer costs to acquire, and which email is doing
-          the least with the traffic you already bought.
-        </p>
-        <Link className="btn" to="/contact">
-          Compose a note
-        </Link>
+      <section className="band band-ink" id="book">
+        <div className="container split">
+          <div>
+            <p className="eyebrow">15-minute audit</p>
+            <h2>Book a Meeting</h2>
+            <div className="angelo">
+              <img src="/brand/angelo.svg" width="96" height="96" alt="" />
+              <div>
+                <h3>Angelo</h3>
+                <p className="footer-note">Placeholder portrait. Neutral grey, not a photograph.</p>
+              </div>
+            </div>
+            <CopySlot id="book-intro" label="Booking introduction" />
+          </div>
+          <BookingCalendar />
+        </div>
+      </section>
+      <Shear fill="var(--bone)" />
+
+      <section className="band band-bone" id="faq">
+        <div className="container faq-layout">
+          <div>
+            <p className="eyebrow">Questions</p>
+            <h2>Frequently Asked Questions</h2>
+          </div>
+          <CopySlot id="faq-body" label="Questions and answers" />
+        </div>
       </section>
     </>
   );

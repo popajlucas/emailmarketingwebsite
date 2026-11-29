@@ -1,68 +1,108 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { nav, studio, subjectFor, titleFor } from "../data";
+import { bookHref, legalLinks, nav, site } from "../config";
+import { Logo } from "./Logo";
 
-function todayLabel() {
-  return new Date().toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-  });
+function useDesktopNav() {
+  const [desktop, setDesktop] = useState(() =>
+    typeof window !== "undefined" ? window.matchMedia("(min-width: 980px)").matches : true,
+  );
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 980px)");
+    const sync = () => setDesktop(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+  return desktop;
 }
 
-export function Shell({ children }: { children: React.ReactNode }) {
-  const { pathname } = useLocation();
-  const [open, setOpen] = useState(false);
-  const subject = subjectFor(pathname);
-
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    document.title = titleFor(pathname);
-    window.scrollTo(0, 0);
-    setOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
     }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!target) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  }, [pathname, hash]);
+  return null;
+}
+
+export function Shell({ children }: { children: ReactNode }) {
+  const { pathname, hash } = useLocation();
+  const desktop = useDesktopNav();
+  const [open, setOpen] = useState(false);
+  const mastRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname, hash]);
+
+  useEffect(() => {
+    const mast = mastRef.current;
+    if (!mast) return;
+    const apply = () => document.documentElement.style.setProperty("--menu-top", `${mast.offsetHeight}px`);
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(mast);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
+    if (desktop || !open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
     };
-  }, [open]);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [desktop, open]);
+
+  useEffect(() => {
+    document.title = pathname.startsWith("/work/")
+      ? "Sample case study — Dobrevo Emails"
+      : pathname === "/work"
+        ? "Case studies — Dobrevo Emails"
+        : pathname.startsWith("/legal")
+          ? "Legal draft — Dobrevo Emails"
+          : "Dobrevo Emails";
+    if (!site.developmentMode) return;
+    let meta = document.querySelector('meta[name="robots"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.setAttribute("name", "robots");
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute("content", "noindex, nofollow");
+  }, [pathname]);
+
+  const menuOpen = desktop || open;
 
   return (
-    <div className="desk">
-      <p className="spine" aria-hidden="true">
-        Dobrevo Emails — Sell to the list you own
-      </p>
-      <div className="sheet">
-        <a className="skip" href="#main">
-          Skip to the letter
-        </a>
-        <header className="mast">
-          <div className="emailbar">
-            <p>
-              <span>From</span> {studio.email}
-            </p>
-            <p>
-              <span>To</span> you
-            </p>
-            <p className="emailbar-subject">
-              <span>Subject</span> {subject}
-              <i className="caret" aria-hidden="true" />
-            </p>
-            <p className="emailbar-date">
-              <span>Date</span> {todayLabel()}
-            </p>
-          </div>
-          <nav className="nav" aria-label="Primary">
-            <Link className="brand" to="/" aria-label="Dobrevo Emails home">
-              Dobrevo<span>.</span>
+    <>
+      <ScrollManager />
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <div className="mast" ref={mastRef}>
+        {site.developmentMode ? (
+          <p className="dev-banner">
+            Development preview. Case studies, metrics, brands, and contact details are sample content and are not for
+            public deployment.
+          </p>
+        ) : null}
+        <header className="nav-bar">
+          <div className="container nav-inner">
+            <Link className="logo-link" to="/" aria-label="Dobrevo Emails home">
+              <Logo />
             </Link>
             <button
               type="button"
@@ -73,95 +113,81 @@ export function Shell({ children }: { children: React.ReactNode }) {
             >
               {open ? "Close" : "Menu"}
             </button>
-            <div id="site-menu" className={open ? "nav-links open" : "nav-links"}>
+            <nav
+              id="site-menu"
+              className={open ? "nav-links open" : "nav-links"}
+              aria-label="Primary"
+              aria-hidden={menuOpen ? undefined : true}
+              inert={menuOpen ? undefined : true}
+            >
               {nav.map((item) => {
-                const current =
-                  item.to === "/"
-                    ? pathname === "/"
-                    : pathname === item.to || pathname.startsWith(`${item.to}/`);
+                const current = hash === item.href.slice(1) || (item.href === "/#case-studies" && pathname.startsWith("/work"));
                 return (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    aria-current={current ? "page" : undefined}
-                    onClick={() => setOpen(false)}
-                  >
+                  <Link key={item.href} to={item.href} aria-current={current ? "true" : undefined} onClick={() => setOpen(false)}>
                     {item.label}
                   </Link>
                 );
               })}
-            </div>
-            <Link className="compose" to="/contact" onClick={() => setOpen(false)}>
-              Compose
-            </Link>
-          </nav>
+              <Link className="btn btn-nav" to={bookHref} onClick={() => setOpen(false)}>
+                Book a meeting
+              </Link>
+            </nav>
+          </div>
         </header>
-        <main id="main">{children}</main>
-        <footer className="footer">
-          <div className="footer-grid">
-            <div>
-              <p className="brand footer-brand">
-                Dobrevo<span>.</span>
-              </p>
-              <p className="footer-tag">{studio.tagline}</p>
-              <p className="fine">{studio.taking}</p>
-            </div>
-            <div>
-              <p className="label">{studio.address.length ? "Visit" : "For"}</p>
-              {(studio.address.length ? studio.address : studio.who).map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-              <p className="fine">{studio.hours}</p>
-            </div>
-            <div>
-              <p className="label">Write</p>
-              <p>
-                <a href={`mailto:${studio.email}`}>{studio.email}</a>
-              </p>
-              {studio.phone ? (
-                <p>
-                  <a href={`tel:+1${studio.phone.replace(/-/g, "")}`}>{studio.phone}</a>
-                </p>
-              ) : null}
-              <Unsubscribe />
-            </div>
-            <div>
-              <p className="label">Index</p>
-              <ul className="footer-index">
-                {nav.map((item) => (
-                  <li key={item.to}>
-                    <Link to={item.to}>{item.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <div className="colophon">
-            <p>
-              © {new Date().getFullYear()} {studio.legal}. Ecommerce email for brands
-              that are done paying twice for the same customer.
-            </p>
-            <p>Set in Fraunces and Outfit. No photographs of people pointing at laptops.</p>
-          </div>
-        </footer>
       </div>
-    </div>
-  );
-}
-
-function Unsubscribe() {
-  const [done, setDone] = useState(false);
-  return (
-    <div className="unsub">
-      <button type="button" onClick={() => setDone(true)} disabled={done}>
-        {done ? "Unsubscribed, with respect" : "Unsubscribe"}
-      </button>
-      {done ? (
-        <p>
-          If this were an email, you would be free, and we would not write nine more times
-          to confirm your freedom. It is a website. Close the tab. We will not follow you.
-        </p>
-      ) : null}
-    </div>
+      <main id="main">{children}</main>
+      <footer className="footer">
+        <div className="container footer-grid">
+          <div>
+            <Logo />
+            <p>Email marketing for established ecommerce brands.</p>
+            {site.developmentMode ? (
+              <p className="footer-note">
+                Sample content is on this preview. It is not a record of Dobrevo Emails clients or results.
+              </p>
+            ) : null}
+          </div>
+          <div>
+            <p className="footer-label">Write</p>
+            <p>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </p>
+            <p className="footer-note">Placeholder address. Confirm before launch.</p>
+            <ul className="socials">
+              {site.socials.map((name) => (
+                <li key={name}>{name} — not connected</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="footer-label">On this page</p>
+            <ul>
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <Link to={item.href}>{item.label}</Link>
+                </li>
+              ))}
+              <li>
+                <Link to="/work">Case study directory</Link>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <p className="footer-label">Legal drafts</p>
+            <ul>
+              {legalLinks.map((item) => (
+                <li key={item.href}>
+                  <Link to={item.href}>{item.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="container colophon">
+          <p>© {new Date().getFullYear()} Dobrevo Emails</p>
+          <p>Syne and Outfit. No stock photography.</p>
+        </div>
+      </footer>
+    </>
   );
 }

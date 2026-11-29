@@ -1,31 +1,14 @@
 # Dobrevo Emails
 
-The site for Dobrevo Emails, an ecommerce email marketing agency. Six pages, one voice, and a banned-line list.
+The agency site. Vite, React, and React Router.
 
-The case-study pages are the programs we install, written the way we would write them for a store. They are not named client results.
+The brief, the brand decisions, and the stage log live in `WEBSITE_SPEC.md`. Everything that is still sample or missing is listed in `PLACEHOLDERS.md`.
 
-## Run it
+The homepage is one page. Case studies and draft legal pages are the only extra routes. While `site.developmentMode` is true, the site asks crawlers not to index it.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the local URL Vite prints. `npm run build` typechecks and writes `dist/`.
-
-## Edit the words
-
-Copy lives in `src/data.ts`: the name, the programs, the desk, the jobs, and the lines we will not send. Pages in `src/pages` are the layout. Visual rules live in `src/styles.css`.
-
-The public inbox is `hello@dobrevoemails.com`. Change `studio.email` if that address is wrong.
-
-## Pages
-
-- Home
-- Our Process
-- Case Studies, plus a page for each program
-- About Us
-- Careers
-- Contact Us
-
-Contact and careers forms validate, then open a draft in the visitor’s mail app. Nothing is stored on a server.
+`npm run build` typechecks and writes `dist/`. Do not deploy this preview as a public record of clients or results.
