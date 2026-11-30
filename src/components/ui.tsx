@@ -25,9 +25,11 @@ export function BookButton({ children = "Book a meeting", className = "" }: { ch
 
 export function Shear({ fill, flip = false }: { fill: string; flip?: boolean }) {
   const points = flip ? "0,0 1440,80 0,80" : "0,80 1440,0 1440,80";
+  const edge = flip ? "0,0 1440,80" : "0,80 1440,0";
   return (
     <svg className="shear" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
       <polygon points={points} fill={fill} />
+      <polyline points={edge} fill="none" stroke="#E5B849" strokeWidth="5" />
     </svg>
   );
 }

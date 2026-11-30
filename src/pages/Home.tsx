@@ -46,10 +46,12 @@ export function Home() {
             </h2>
             <CopySlot id="showcase-body" label="Credibility bridge" />
           </div>
-          <div className="mail-row">
-            {sampleStudies.map((study) => (
-              <EmailArt key={study.slug} id={study.brandId} brand={study.brand} subject={study.subject} />
-            ))}
+          <div className="mail-stage">
+            <div className="mail-row">
+              {sampleStudies.map((study) => (
+                <EmailArt key={study.slug} id={study.brandId} brand={study.brand} subject={study.subject} />
+              ))}
+            </div>
           </div>
           <div className="logo-row">
             <p>

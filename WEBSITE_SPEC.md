@@ -121,7 +121,7 @@ Tokens are in `src/styles.css`.
 - Buttons: 12px radius, tall, weight 800. Primary is gold with a bronze base and midnight text. Secondary is an outline. Hover lifts when motion is allowed. Focus shows a midnight outline plus a gold ring.
 - Every meeting button links to `/#book`.
 - Hero artwork is the King Midas illustration, placed directly in the right column, not inside a frame. A royal plane sits behind him. The email showcase below is separate and keeps each fictional brand's own colours.
-- The philosophy section uses a restrained ivory-to-gold plane. It does not repeat the king or the retired engine.
+- The philosophy section uses a restrained ivory-to-gold plane on a midnight field. It does not repeat the king or the retired engine. Light sections carry midnight stages, gold edges on the diagonal cuts, and gold rules on the case-study cards. Gold stays on the accent, the cuts, and the results.
 - Motion: the figure arrives once, and a narrow highlight crosses the envelope. Sections reveal as they enter. Reduced motion disables all of it. The static frame is the design. Smooth scroll is turned off for reduced motion. No scroll hijacking.
 
 ## 6. Navigation
