@@ -11,13 +11,14 @@ export function ClientLockup({ id, className }: { id: BrandId; className?: strin
   return (
     <span className={className ? `lockup lockup-${id} ${className}` : `lockup lockup-${id}`}>
       <svg viewBox="0 0 36 36" aria-hidden="true">
-        {id === "sable" ? <rect x="4" y="4" width="28" height="28" fill="currentColor" /> : null}
-        {id === "vesper" ? <circle cx="18" cy="18" r="12" fill="none" stroke="currentColor" strokeWidth="3" /> : null}
+        {id === "sable" ? (
+          <path d="M6 8h24l-3 20H9L6 8zm6 0 2-4h8l2 4" fill="currentColor" />
+        ) : null}
+        {id === "vesper" ? (
+          <path d="M14 4h8v4h2v22a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8h2V4z" fill="currentColor" />
+        ) : null}
         {id === "orchard" ? (
-          <>
-            <rect x="6" y="10" width="24" height="16" fill="currentColor" />
-            <ellipse cx="18" cy="10" rx="12" ry="4" fill="currentColor" />
-          </>
+          <path d="M6 12c0-3 5.4-5 12-5s12 2 12 5v14c0 3-5.4 5-12 5s-12-2-12-5V12zm0 4c2 2.2 6.6 3.5 12 3.5s10-1.3 12-3.5" fill="currentColor" />
         ) : null}
       </svg>
       <span aria-label={labels[id]}>{name}</span>

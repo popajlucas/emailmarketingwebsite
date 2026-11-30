@@ -10,12 +10,3 @@ export function Midas() {
   );
 }
 
-export function TouchField() {
-  return (
-    <svg className="touch-field" viewBox="0 0 560 400" aria-hidden="true">
-      <polygon points="24,96 300,48 332,332 40,368" fill="#F8F4E9" />
-      <polygon points="168,64 520,16 536,312 196,356" fill="#E5B849" />
-      <polygon points="340,88 520,52 530,210 356,240" fill="#A8792D" />
-    </svg>
-  );
-}

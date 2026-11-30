@@ -114,14 +114,15 @@ Button labels are midnight on gold. Gold on midnight is used for large emphasis 
 
 Tokens are in `src/styles.css`.
 
-- Content width: 1280px.
+- Content width: 1440px on large screens, with the gutter tightening on smaller ones.
 - Full-bleed section backgrounds, container aligned inside.
 - Rhythm: midnight hero, ivory showcase, white philosophy, midnight services, ivory why, white case studies, midnight booking, ivory FAQ, midnight footer.
 - Transitions: an asymmetric shear between major bands. Direction alternates.
 - Buttons: 12px radius, tall, weight 800. Primary is gold with a bronze base and midnight text. Secondary is an outline. Hover lifts when motion is allowed. Focus shows a midnight outline plus a gold ring.
 - Every meeting button links to `/#book`.
-- Hero artwork is the King Midas illustration, placed directly in the right column, not inside a frame. A royal plane sits behind him. The email showcase below is separate and keeps each fictional brand's own colours.
-- The philosophy section uses a restrained ivory-to-gold plane on a midnight field. It does not repeat the king or the retired engine. Light sections carry midnight stages, gold edges on the diagonal cuts, and gold rules on the case-study cards. Gold stays on the accent, the cuts, and the results.
+- Hero artwork is the King Midas illustration, placed directly in the right column, not inside a frame. Lighter royal folds keep the robe separate from the midnight field, and a royal plane sits behind him. The envelope runs from ivory to gold at the hand. The headline, the two supporting paragraphs, the unverified 150+ and $270M+ figures, and the two calls to action sit in the left column. “Book a meeting” scrolls to `/#book`. “Explore case studies” goes to `/work`.
+- The showcase is a short horizontal rail of concept emails for the three fictional brands. The heading is “Selected concept email designs”. A dialog opens the full campaign. The campaigns keep each brand’s own colours.
+- Our Philosophy is a two-column section on white. Four operating-principle panels stack on the left. The supplied paragraphs, the emphasised invitation, and “Speak to our team today” sit on the right and scroll to `/#book`. The decorative envelope plane has been removed. Light sections still carry gold edges on the diagonal cuts and gold rules on the case-study cards. Gold stays on the accent, the cuts, and the results.
 - Motion: the figure arrives once, and a narrow highlight crosses the envelope. Sections reveal as they enter. Reduced motion disables all of it. The static frame is the design. Smooth scroll is turned off for reduced motion. No scroll hijacking.
 
 ## 6. Navigation
@@ -135,7 +136,7 @@ Sticky mast: development banner plus the bar.
 - FAQ → `/#faq`
 - Book a meeting → `/#book`
 
-Below 980px the links collapse into a menu. Escape closes it. The directory itself is linked from the case studies section and the footer, not from the bar, so the bar scrolls.
+Below 980px the links collapse into a menu. Escape closes it. The directory is linked from the hero (“Explore case studies”), the case studies section, and the footer, not from the bar, so the bar scrolls.
 
 ## 7. Development mode
 
@@ -178,4 +179,8 @@ Visual direction was briefly revised around a Revenue Engine. That direction was
 
 ### Stage 3
 
-The artistic concept is King Midas and the golden touch. The palette is midnight, royal blue, gold, bronze, ivory, and white. The hero illustration is `public/brand/midas.png`. The mark is the Turning D. Homepage section copy remains unwritten. Fictional campaign colours are unchanged.
+The artistic concept is King Midas and the golden touch. The palette is midnight, royal blue, gold, bronze, ivory, and white. The hero illustration is `public/brand/midas.png`. The mark is the Turning D. Fictional campaign colours are unchanged.
+
+### Stage 4
+
+Hero, showcase, and Our Philosophy now use the supplied copy. The hero figures and the philosophy performance claims stay marked unverified. Nine concept emails live in `src/content/samples.ts` and render from `src/components/Emails.tsx`, with generated concept photographs in `public/brand/campaigns/`. Services, why, case studies, booking, FAQ, and the footer still wait for their supplied copy.
