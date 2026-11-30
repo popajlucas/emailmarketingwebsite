@@ -44,7 +44,7 @@ Principles to keep: bold type, dark and light contrast, a consistent identity, c
 
 Mix: 50% performance agency, 35% unconventional studio, 15% premium editorial. Contemporary and custom. Not a sterile consultancy, and not the previous letter-on-a-desk concept.
 
-Avoid: generic SaaS templates, bento grids, pill-shaped cards, unnecessary gradients, neon glow, stock photography, glassmorphism, repetitive cards, random floating decoration, unnecessary icons, generic 3D, envelopes, paper planes.
+Avoid: generic SaaS templates, bento grids, pill-shaped cards, unnecessary gradients, neon glow, stock photography, glassmorphism, repetitive cards, random floating decoration, unnecessary icons, generic 3D, and a scatter of envelopes. The hero uses one envelope, because that is the object being transformed.
 
 ## 4. Brand identity
 
@@ -52,11 +52,13 @@ Decided in stage 1. See the palette and type below. Assets live in `public/brand
 
 ### Artistic concept
 
-The Revenue Engine. Email is treated as a mechanism: plates of communication go into a bore, a cam turns, and a column of commercial performance comes out. The idea lives in the artwork, the mark, and the motion. It is not a headline.
+King Midas and the golden touch. The myth is already understood: what he touches turns to gold. Here that stands for turning an existing email channel into a valuable commercial one. It is a metaphor for transformation, not a promise of guaranteed revenue, and it is not a headline.
+
+The hero figure is `public/brand/midas.png`. He is a geometric editorial king in royal blue, with a gold crown and ornaments. One hand meets a single envelope. The paper is ivory until the point of contact, where it becomes gold. He is not repeated through the other sections. The Revenue Engine, and its mechanical artwork, are retired.
 
 ### The mark
 
-Name: the Engine D. A geometric D whose counter is a bore with a piston slot, so the letter is also the machine. It is not an envelope.
+Name: the Turning D. A geometric D whose lower rim is gold, so the letter itself carries the touch. It is not a crown, and it is not an envelope.
 
 Files:
 
@@ -74,25 +76,24 @@ The live logo is `src/components/Logo.tsx`, using the same path as the SVG files
 
 | Role | Hex | Use |
 | --- | --- | --- |
-| Ink | `#0C1018` | Dominant dark |
-| Ink raised | `#1A2333` | Panels and the engine coat |
-| Ink mid | `#2C3A50` | Forward planes in the artwork |
-| Bone | `#F3EEE4` | Main light background |
-| Bone deep | `#E7E0D2` | Secondary paper in the artwork |
-| White | `#FBF8F2` | Alternate light sections |
-| Signal | `#FF4A22` | Accent for the mark, emphasis, metrics, buttons |
-| Signal deep | `#C42E12` | The weight under primary buttons |
-| Signal hover | `#FF6A40` | Button hover |
-| Signal text | `#9E240C` | Small accent text on light backgrounds |
-| Brass | `#D4A85A` | Gauges, rules, the development banner |
-| Text | `#12141A` | Body on light |
-| Muted | `#5E5A53` | Secondary text on light |
-| On dark | `#F6F3EC` | Primary text on ink |
-| On dark muted | `#C4BEB4` | Secondary text on ink |
+| Midnight | `#101C33` | Dominant dark background, button label text |
+| Royal | `#223D66` | Layered planes, the development banner, secondary surfaces |
+| Midnight raised | `#1A3054` | Depth between midnight and royal |
+| Ivory | `#F8F4E9` | Main light background |
+| Ivory deep | `#E7E0CC` | Secondary paper in supporting graphics |
+| White | `#FFFFFF` | Alternate light sections |
+| Gold | `#E5B849` | Primary accent: buttons, emphasis, metrics, the touch |
+| Bronze | `#A8792D` | Illustration shading, rules, the weight under buttons |
+| Gold hover | `#F0CC6E` | Button hover |
+| Bronze text | `#5C4212` | Small accent text on ivory. Bright gold fails there |
+| Text | `#101C33` | Body on light |
+| Muted | `#3E4C63` | Secondary text on light |
+| On dark | `#F8F4E9` | Primary text on midnight |
+| On dark muted | `#C5D0E2` | Secondary text on midnight |
 | Success | `#1F7A46` | Confirmation |
 | Error | `#C62828` | Errors, when forms need them |
 
-Button label text is Ink on Signal, which clears contrast. Signal on Ink also clears contrast for small text. Signal on Bone is reserved for large display type.
+Button labels are midnight on gold. Gold on midnight is used for large emphasis and for small text on dark sections. Small accent text on ivory uses bronze text, because gold on ivory does not clear contrast. Gold is reserved for the touch, the buttons, selected emphasis, and the mark's rim.
 
 ### Type
 
@@ -115,12 +116,13 @@ Tokens are in `src/styles.css`.
 
 - Content width: 1280px.
 - Full-bleed section backgrounds, container aligned inside.
-- Rhythm: Ink hero, Bone showcase, White philosophy, Ink services, Bone why, White case studies, Ink booking, Bone FAQ, Ink footer.
+- Rhythm: midnight hero, ivory showcase, white philosophy, midnight services, ivory why, white case studies, midnight booking, ivory FAQ, midnight footer.
 - Transitions: an asymmetric shear between major bands. Direction alternates.
-- Buttons: 12px radius, tall, weight 800. Primary is Signal with a deep base. Secondary is an outline. Hover lifts when motion is allowed. Focus shows an Ink outline plus a Signal ring.
+- Buttons: 12px radius, tall, weight 800. Primary is gold with a bronze base and midnight text. Secondary is an outline. Hover lifts when motion is allowed. Focus shows a midnight outline plus a gold ring.
 - Every meeting button links to `/#book`.
-- Hero artwork is `src/components/Engine.tsx`: a figure whose coat is the machine. Email plates enter a bore. A column rises on the other side. The showcase below holds the campaign layouts. The hero does not repeat them.
-- Motion: the cam turns, the piston travels, the column eases, and sections reveal as they enter. Reduced motion disables all of it. The static frame is the design. Smooth scroll is turned off for reduced motion. No scroll hijacking.
+- Hero artwork is the King Midas illustration, placed directly in the right column, not inside a frame. A royal plane sits behind him. The email showcase below is separate and keeps each fictional brand's own colours.
+- The philosophy section uses a restrained ivory-to-gold plane. It does not repeat the king or the retired engine.
+- Motion: the figure arrives once, and a narrow highlight crosses the envelope. Sections reveal as they enter. Reduced motion disables all of it. The static frame is the design. Smooth scroll is turned off for reduced motion. No scroll hijacking.
 
 ## 6. Navigation
 
@@ -142,7 +144,7 @@ Below 980px the links collapse into a menu. Escape closes it. The directory itse
 While it is true:
 
 - `noindex, nofollow` is set in `index.html` and reinforced at runtime.
-- A brass banner states that the preview is not for public deployment.
+- A royal banner states that the preview is not for public deployment.
 - Sample brands and metrics are flagged.
 
 Do not deploy publicly during this stage. Do not set `developmentMode` to false until `PLACEHOLDERS.md` is cleared.
@@ -172,4 +174,8 @@ Identity, design system, global chrome, homepage section anchors, sample case st
 
 ### Stage 2
 
-Visual direction revised around the Revenue Engine after review. Plus Jakarta Sans and Manrope replace Syne and Outfit. The hero is original engine artwork. Campaign layouts in the showcase are concept designs, still labelled as samples. Homepage section copy remains unwritten.
+Visual direction was briefly revised around a Revenue Engine. That direction was rejected and is no longer in the site. Plus Jakarta Sans and Manrope remain.
+
+### Stage 3
+
+The artistic concept is King Midas and the golden touch. The palette is midnight, royal blue, gold, bronze, ivory, and white. The hero illustration is `public/brand/midas.png`. The mark is the Turning D. Homepage section copy remains unwritten. Fictional campaign colours are unchanged.

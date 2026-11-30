@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 72" fill="none">
-  <path fill="#FF4A22" fill-rule="evenodd" transform="translate(0 4)" d="M8 4H26A28 28 0 0 1 26 60H8ZM42 24a8 8 0 1 0 .2 0ZM34 29h18v6H34z"/>
-  <text x="84" y="42" fill="#10141C" font-family="Plus Jakarta Sans, Arial Black, sans-serif" font-size="36" font-weight="800">Dobrevo</text>
-  <text x="86" y="64" fill="#9E240C" font-family="Manrope, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="3.5">EMAILS</text>
+  <g transform="translate(0 4)">
+    <path fill="#101C33" fill-rule="evenodd" d="M8 4h18a28 28 0 0 1 0 56H8zm18 14h8a12 12 0 0 1 0 28h-8z"/>
+  <path fill="#E5B849" d="M53.9 34.4A28 28 0 0 1 28.4 59.9L27.7 50.9A19 19 0 0 0 44.9 33.7Z"/>
+  </g>
+  <text x="84" y="42" fill="#101C33" font-family="Plus Jakarta Sans, Arial Black, sans-serif" font-size="36" font-weight="800">Dobrevo</text>
+  <text x="86" y="64" fill="#5C4212" font-family="Manrope, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="3.5">EMAILS</text>
 </svg>

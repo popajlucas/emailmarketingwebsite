@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { BookingCalendar } from "../components/Booking";
 import { ClientLockup } from "../components/Clients";
 import { EmailArt } from "../components/Emails";
-import { EngineDetail, RevenueEngine } from "../components/Engine";
+import { Midas, TouchField } from "../components/Midas";
 import { BookButton, CopySlot, SampleFlag, Shear } from "../components/ui";
 import { sampleStudies } from "../content/samples";
 
@@ -30,7 +30,7 @@ export function Home() {
             </div>
           </div>
           <div className="hero-art">
-            <RevenueEngine />
+            <Midas />
           </div>
         </div>
       </section>
@@ -76,7 +76,7 @@ export function Home() {
             <BookButton />
           </div>
           <div className="philosophy-art">
-            <EngineDetail />
+            <TouchField />
           </div>
         </div>
       </section>
