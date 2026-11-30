@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { BookingCalendar } from "../components/Booking";
 import { ClientLockup } from "../components/Clients";
 import { EmailArt } from "../components/Emails";
-import { LogoMark } from "../components/Logo";
+import { EngineDetail, RevenueEngine } from "../components/Engine";
 import { BookButton, CopySlot, SampleFlag, Shear } from "../components/ui";
 import { sampleStudies } from "../content/samples";
 
@@ -13,7 +13,7 @@ export function Home() {
 
   return (
     <>
-      <section className="band band-ink hero" id="top">
+      <section className="band band-ink hero reveal" id="top">
         <div className="container hero-grid">
           <div>
             <p className="eyebrow">Dobrevo Emails</p>
@@ -29,19 +29,14 @@ export function Home() {
               </Link>
             </div>
           </div>
-          <div className="hero-art" aria-hidden="true">
-            <LogoMark className="hero-mark" />
-            <div className="mail-stack">
-              {sampleStudies.map((study) => (
-                <EmailArt key={study.slug} id={study.brandId} brand={study.brand} subject={study.subject} />
-              ))}
-            </div>
+          <div className="hero-art">
+            <RevenueEngine />
           </div>
         </div>
       </section>
       <Shear fill="var(--bone)" />
 
-      <section className="band band-bone" id="showcase">
+      <section className="band band-bone reveal" id="showcase">
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">Showcase</p>
@@ -72,7 +67,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="band band-white" id="philosophy">
+      <section className="band band-white reveal" id="philosophy">
         <div className="container split">
           <div>
             <p className="eyebrow">The practice</p>
@@ -80,15 +75,14 @@ export function Home() {
             <CopySlot id="philosophy-body" label="Philosophy" />
             <BookButton />
           </div>
-          <div className="philosophy-art" aria-hidden="true">
-            <LogoMark className="philosophy-mark" />
-            <span />
+          <div className="philosophy-art">
+            <EngineDetail />
           </div>
         </div>
       </section>
       <Shear fill="var(--ink)" flip />
 
-      <section className="band band-ink services" id="services">
+      <section className="band band-ink services reveal" id="services">
         <div className="container split">
           <div>
             <p className="eyebrow">Services</p>
@@ -106,7 +100,7 @@ export function Home() {
       </section>
       <Shear fill="var(--bone)" />
 
-      <section className="band band-bone" id="why">
+      <section className="band band-bone reveal" id="why">
         <div className="container split split-start">
           <div>
             <p className="eyebrow">The difference</p>
@@ -116,7 +110,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="band band-white" id="case-studies">
+      <section className="band band-white reveal" id="case-studies">
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">Work</p>
@@ -156,7 +150,7 @@ export function Home() {
       </section>
       <Shear fill="var(--ink)" flip />
 
-      <section className="band band-ink" id="book">
+      <section className="band band-ink reveal" id="book">
         <div className="container split">
           <div>
             <p className="eyebrow">15-minute audit</p>
@@ -175,7 +169,7 @@ export function Home() {
       </section>
       <Shear fill="var(--bone)" />
 
-      <section className="band band-bone" id="faq">
+      <section className="band band-bone reveal" id="faq">
         <div className="container faq-layout">
           <div>
             <p className="eyebrow">Questions</p>

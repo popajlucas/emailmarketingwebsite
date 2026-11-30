@@ -16,6 +16,10 @@ These are not clients. Do not remove the sample flags until real brands replace 
 
 Their colours inside the email art (rust, green, ochre) are sample-brand colours, not the Dobrevo palette.
 
+The lines inside those emails (“The coat from the last order…”, “A second note…”, “The weekend is a sequence…”) are concept campaign copy for the demonstration layouts. They are not supplied website copy and not client work.
+
+The garments, bottle, and tin are vector concept illustrations. Real product photography would replace them when the brands are real.
+
 ## Illustrative metrics
 
 Invented for layout. Not results.

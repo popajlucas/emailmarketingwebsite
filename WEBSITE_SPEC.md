@@ -50,9 +50,13 @@ Avoid: generic SaaS templates, bento grids, pill-shaped cards, unnecessary gradi
 
 Decided in stage 1. See the palette and type below. Assets live in `public/brand/`.
 
+### Artistic concept
+
+The Revenue Engine. Email is treated as a mechanism: plates of communication go into a bore, a cam turns, and a column of commercial performance comes out. The idea lives in the artwork, the mark, and the motion. It is not a headline.
+
 ### The mark
 
-Name: the Relay. A geometric D whose counter is cut into a forward notch, so the letter also reads as the next send. It is not an envelope.
+Name: the Engine D. A geometric D whose counter is a bore with a piston slot, so the letter is also the machine. It is not an envelope.
 
 Files:
 
@@ -64,20 +68,23 @@ Files:
 - `public/brand/symbol-mono.svg` — monochrome symbol
 - `public/brand/favicon.svg` and `public/favicon.svg`
 
-The live logo is `src/components/Logo.tsx`, using the same path as the SVG files, set in Syne and Outfit so it stays sharp.
+The live logo is `src/components/Logo.tsx`, using the same path as the SVG files, set in Plus Jakarta Sans.
 
 ### Colour
 
 | Role | Hex | Use |
 | --- | --- | --- |
-| Ink | `#10141C` | Dominant dark, text on light |
-| Ink raised | `#1A2030` | Panels on dark sections |
-| Bone | `#F3F0E8` | Main light background |
-| White | `#FFFCF8` | Alternate light sections |
-| Signal | `#FF4A22` | Primary accent: large type, metrics, buttons, the mark |
+| Ink | `#0C1018` | Dominant dark |
+| Ink raised | `#1A2333` | Panels and the engine coat |
+| Ink mid | `#2C3A50` | Forward planes in the artwork |
+| Bone | `#F3EEE4` | Main light background |
+| Bone deep | `#E7E0D2` | Secondary paper in the artwork |
+| White | `#FBF8F2` | Alternate light sections |
+| Signal | `#FF4A22` | Accent for the mark, emphasis, metrics, buttons |
+| Signal deep | `#C42E12` | The weight under primary buttons |
 | Signal hover | `#FF6A40` | Button hover |
 | Signal text | `#9E240C` | Small accent text on light backgrounds |
-| Brass | `#C4A265` | Rules and the development banner |
+| Brass | `#D4A85A` | Gauges, rules, the development banner |
 | Text | `#12141A` | Body on light |
 | Muted | `#5E5A53` | Secondary text on light |
 | On dark | `#F6F3EC` | Primary text on ink |
@@ -89,18 +96,18 @@ Button label text is Ink on Signal, which clears contrast. Signal on Ink also cl
 
 ### Type
 
-- Headings: Syne, 800. Loaded from `@fontsource/syne` latin 700 and 800.
-- Body, navigation, buttons: Outfit, 400 and 600.
+- Headings and buttons: Plus Jakarta Sans, 800. Loaded latin 600, 700, and 800.
+- Body and navigation: Manrope, 400 and 600, with 700 available.
 
 | Style | Size | Notes |
 | --- | --- | --- |
-| Hero headline | `clamp(3rem, 6.4vw, 5.35rem)` | Syne 800, tracking `-0.045em`, line-height `0.96` |
-| Section heading | `clamp(2.2rem, 4.4vw, 3.7rem)` | Syne 800 |
-| Subheading | `clamp(1.45rem, 2vw, 1.85rem)` | Syne 800 |
-| Eyebrow | `0.75rem` | Outfit 600, uppercase, tracking `0.16em` |
-| Body | `1.0625rem` / line-height `1.6` | Outfit 400, measure about 40rem |
-| Button | `1.0625rem` inherited, weight 600 | Outfit |
-| Caption | `0.78–0.92rem` | Outfit |
+| Hero headline | `clamp(3.1rem, 5.5vw, 4.9rem)` | Plus Jakarta 800, tracking `-0.03em`, line-height `1.02` |
+| Section heading | `clamp(2.2rem, 4.4vw, 3.7rem)` | Plus Jakarta 800 |
+| Subheading | `clamp(1.45rem, 2vw, 1.85rem)` | Plus Jakarta 800 |
+| Eyebrow | `0.75rem` | Manrope 700, uppercase, tracking `0.16em` |
+| Body | `1.0625rem` / line-height `1.6` | Manrope 400 |
+| Button | `1.08rem`, weight 800 | Plus Jakarta, tall hit area, 12px radius, deep signal base |
+| Caption | `0.78–0.92rem` | Manrope |
 
 ## 5. Layout system
 
@@ -110,9 +117,10 @@ Tokens are in `src/styles.css`.
 - Full-bleed section backgrounds, container aligned inside.
 - Rhythm: Ink hero, Bone showcase, White philosophy, Ink services, Bone why, White case studies, Ink booking, Bone FAQ, Ink footer.
 - Transitions: an asymmetric shear between major bands. Direction alternates.
-- Buttons: 2px radius. Primary is Signal. Secondary is an outline. Hover shifts the fill. Focus shows an Ink outline plus a Signal ring.
+- Buttons: 12px radius, tall, weight 800. Primary is Signal with a deep base. Secondary is an outline. Hover lifts when motion is allowed. Focus shows an Ink outline plus a Signal ring.
 - Every meeting button links to `/#book`.
-- Motion: hover lift only when the user has not asked for reduced motion. Smooth scroll is turned off for reduced motion. No scroll hijacking.
+- Hero artwork is `src/components/Engine.tsx`: a figure whose coat is the machine. Email plates enter a bore. A column rises on the other side. The showcase below holds the campaign layouts. The hero does not repeat them.
+- Motion: the cam turns, the piston travels, the column eases, and sections reveal as they enter. Reduced motion disables all of it. The static frame is the design. Smooth scroll is turned off for reduced motion. No scroll hijacking.
 
 ## 6. Navigation
 
@@ -161,3 +169,7 @@ Until that copy arrives, open slots are marked `data-copy-slot` and labelled “
 ### Stage 1
 
 Identity, design system, global chrome, homepage section anchors, sample case studies, draft legal layouts, demonstration calendar. Homepage body copy is intentionally not written.
+
+### Stage 2
+
+Visual direction revised around the Revenue Engine after review. Plus Jakarta Sans and Manrope replace Syne and Outfit. The hero is original engine artwork. Campaign layouts in the showcase are concept designs, still labelled as samples. Homepage section copy remains unwritten.

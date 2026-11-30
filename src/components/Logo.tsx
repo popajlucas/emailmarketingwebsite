@@ -1,4 +1,4 @@
-const MARK = "M8 4H26A28 28 0 0 1 26 60H8ZM34 20h6a11 11 0 0 1 0 22H34l6-11z";
+const MARK = "M8 4H26A28 28 0 0 1 26 60H8ZM42 24a8 8 0 1 0 .2 0ZM34 29h18v6H34z";
 
 export function LogoMark({ className }: { className?: string }) {
   return (

@@ -43,6 +43,26 @@ export function Shell({ children }: { children: ReactNode }) {
   }, [pathname, hash]);
 
   useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const nodes = Array.from(document.querySelectorAll(".reveal"));
+    if (reduce) {
+      nodes.forEach((node) => node.classList.add("is-in"));
+      return;
+    }
+    document.documentElement.classList.add("motion");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("is-in");
+        });
+      },
+      { threshold: 0.18 },
+    );
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  useEffect(() => {
     const mast = mastRef.current;
     if (!mast) return;
     const apply = () => document.documentElement.style.setProperty("--menu-top", `${mast.offsetHeight}px`);
@@ -185,7 +205,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
         <div className="container colophon">
           <p>© {new Date().getFullYear()} Dobrevo Emails</p>
-          <p>Syne and Outfit. No stock photography.</p>
+          <p>Plus Jakarta Sans and Manrope. No stock photography.</p>
         </div>
       </footer>
     </>
