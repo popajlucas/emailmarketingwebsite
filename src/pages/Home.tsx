@@ -1,15 +1,31 @@
 import { Link } from "react-router-dom";
 import { BookingCalendar } from "../components/Booking";
+import { CasePillars } from "../components/CasePillars";
 import { CampaignRail } from "../components/Emails";
 import { Midas } from "../components/Midas";
-import { BookButton, CopySlot, SampleFlag, Shear } from "../components/ui";
-import { sampleStudies } from "../content/samples";
+import { BookButton, CopySlot, SampleFlag } from "../components/ui";
+import { comparisonCriteria, sampleStudies } from "../content/samples";
+
+const capabilities = [
+  "Email marketing strategy.",
+  "Campaign copywriting and design.",
+  "Automated email flows.",
+  "Segmentation and personalisation.",
+  "Deliverability and infrastructure.",
+  "A/B testing and optimisation.",
+  "Performance tracking and reporting.",
+];
+
+const outside = [
+  "Paid advertising.",
+  "Website design and development.",
+  "Social media management.",
+  "General content creation outside email.",
+  "Influencer marketing.",
+  "Public relations.",
+];
 
 export function Home() {
-  const feature = sampleStudies[0];
-  const rest = sampleStudies.slice(1);
-  if (!feature) return null;
-
   return (
     <>
       <section className="band band-ink hero reveal" id="top">
@@ -46,7 +62,7 @@ export function Home() {
             </div>
             <div className="actions">
               <BookButton />
-              <Link className="btn btn-secondary" to="/work">
+              <Link className="btn btn-secondary" to="/case-studies">
                 Explore case studies
               </Link>
             </div>
@@ -56,8 +72,6 @@ export function Home() {
           </div>
         </div>
       </section>
-      <Shear fill="var(--bone)" />
-
       <section className="band band-bone showcase reveal" id="showcase">
         <div className="container">
           <div className="showcase-head">
@@ -143,75 +157,127 @@ export function Home() {
           </div>
         </div>
       </section>
-      <Shear fill="var(--ink)" flip />
-
       <section className="band band-ink services reveal" id="services">
-        <div className="container split">
-          <div>
-            <p className="eyebrow">Services</p>
-            <h2>
-              What We Offer — <em>Email Marketing</em>
-            </h2>
-            <CopySlot id="services-body" label="The offer" />
-            <BookButton />
+        <div className="container offer-layout">
+          <div className="offer-main">
+            <p className="eyebrow">What we offer</p>
+            <h2>Email Marketing</h2>
+            <p className="offer-line">Emails. Just emails.</p>
+            <p>
+              We specialise exclusively in email marketing, building and optimising retention systems designed
+              to turn your existing audience into a consistent and profitable revenue stream.
+            </p>
+            <p>
+              From strategy and copywriting to design, implementation, testing and optimisation, we handle every
+              aspect of your email marketing so you can focus on growing your business.
+            </p>
+            <ul className="capability-list">
+              {capabilities.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
-          <div className="offer-panel">
-            <p className="offer-word">Email</p>
-            <CopySlot id="services-aside" label="What sits beside the offer" />
+          <div className="offer-out">
+            <h3>Excellence demands focus.</h3>
+            <p>We don't spread our expertise across dozens of services. We dedicate our attention to mastering email marketing.</p>
+            <ul className="outside-list">
+              {outside.map((item) => (
+                <li key={item}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="offer-cta">
+            <BookButton>Speak to our team today</BookButton>
           </div>
         </div>
       </section>
-      <Shear fill="var(--bone)" />
 
-      <section className="band band-bone reveal" id="why">
-        <div className="container split split-start">
-          <div>
-            <p className="eyebrow">The difference</p>
-            <h2>Why Dobrevo Emails</h2>
-          </div>
-          <CopySlot id="why-body" label="Why Dobrevo" />
-        </div>
-      </section>
-
-      <section className="band band-white reveal" id="case-studies">
+      <section className="band band-white why reveal" id="why">
         <div className="container">
-          <div className="section-head">
-            <p className="eyebrow">Work</p>
-            <h2>Case Studies</h2>
-            <CopySlot id="cases-intro" label="Case study introduction" />
+          <div className="why-head">
+            <p className="eyebrow">Why Dobrevo Emails</p>
+            <h2>We aren't another run-of-the-mill agency</h2>
           </div>
-          <Link className="study-feature" to={`/work/${feature.slug}`}>
-            <div>
-              <SampleFlag />
-              <p className="eyebrow">{feature.sector}</p>
-              <h3>{feature.brand}</h3>
-              <p className="study-title">{feature.title}</p>
+          <div className="why-layout">
+            <div className="compare-wrap">
+              <p className="compare-note">
+                <SampleFlag>Unverified</SampleFlag>
+                Proposed operating model. The checks are not audited. Other agencies vary. The 30–90 day row is a
+                target, not a guarantee.
+              </p>
+              <table className="compare">
+                <caption className="sr-only">
+                  Proposed Dobrevo Emails operating model compared with other agencies. Checks are not audited.
+                  Other agencies are marked Varies.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Comparison</th>
+                    <th scope="col">Dobrevo Emails</th>
+                    <th scope="col">Other agencies</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparisonCriteria.map((criterion) => (
+                    <tr key={criterion}>
+                      <th scope="row">{criterion}</th>
+                      <td data-label="Dobrevo Emails">
+                        <span className="yes">
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 12.5l4.2 4.2L19 7" />
+                          </svg>
+                          <span className="sr-only">Proposed</span>
+                        </span>
+                      </td>
+                      <td data-label="Other agencies">
+                        <span className="varies">Varies</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-            <div>
-              <p className="study-metric">{feature.metric}</p>
-              <p>{feature.metricLabel}</p>
-              <p className="study-more">View sample</p>
+            <div className="why-copy">
+              <p>
+                Unlike other agencies, we do one thing and we do it with a <strong>monastic focus</strong> — email.
+                If you want an agency that offers a full-service solution for everything that won’t move the needle
+                forward, we’re not for you.
+              </p>
+              <p>
+                If you want an agency that feels in-house, tailors communication to each client and lets you see
+                email results and progress with <strong>just two clicks</strong> at any time, then we are the agency
+                for you.
+              </p>
+              <p>If this is what you're looking for, then schedule your free audit call below.</p>
+              <BookButton>Speak with our team today</BookButton>
             </div>
-          </Link>
-          <div className="study-grid">
-            {rest.map((study) => (
-              <Link key={study.slug} className="study-card" to={`/work/${study.slug}`}>
-                <SampleFlag />
-                <p className="eyebrow">{study.sector}</p>
-                <h3>{study.brand}</h3>
-                <p className="study-title">{study.title}</p>
-                <p className="study-metric">{study.metric}</p>
-                <p>{study.metricLabel}</p>
-                <p className="study-more">View sample</p>
-              </Link>
-            ))}
           </div>
-          <p className="section-link">
-            <Link to="/work">Open the case study directory</Link>
-          </p>
         </div>
       </section>
-      <Shear fill="var(--ink)" flip />
+
+      <section className="band band-ink cases reveal" id="case-studies">
+        <div className="container">
+          <div className="cases-head">
+            <p className="pillar-flag">
+              <SampleFlag>Requires approval</SampleFlag>
+              Demonstration headline. The studies are fictional and this line is not a public claim.
+            </p>
+            <h2>They wanted results, we gave it to them.</h2>
+          </div>
+          <CasePillars studies={sampleStudies} />
+          <div className="actions cases-actions">
+            <BookButton>Book a meeting</BookButton>
+            <Link className="btn btn-secondary" to="/case-studies">
+              See all case studies
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <section className="band band-ink reveal" id="book">
         <div className="container split">
@@ -230,7 +296,6 @@ export function Home() {
           <BookingCalendar />
         </div>
       </section>
-      <Shear fill="var(--bone)" />
 
       <section className="band band-bone reveal" id="faq">
         <div className="container faq-layout">

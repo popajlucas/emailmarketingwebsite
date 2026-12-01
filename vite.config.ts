@@ -7,7 +7,9 @@ import { legalPages } from "./src/content/legal";
 import { sampleStudies } from "./src/content/samples";
 
 const pages = [
+  "case-studies",
   "work",
+  ...sampleStudies.map((study) => `case-studies/${study.slug}`),
   ...sampleStudies.map((study) => `work/${study.slug}`),
   ...Object.keys(legalPages).map((page) => `legal/${page}`),
   ...legacyRedirects.map((route) => route.from.slice(1)),

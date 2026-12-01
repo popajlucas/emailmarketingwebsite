@@ -4,7 +4,7 @@
 
 ## Fictional brands
 
-Used in the showcase, the case studies, and the work directory. They are not the hero proof.
+Used in the showcase, the homepage pillars, and `/case-studies`. They are not the hero proof. `/work` redirects to `/case-studies`.
 
 | Brand | Sector | Slug | Sample subject line |
 | --- | --- | --- | --- |
@@ -50,17 +50,39 @@ External assets that would raise the campaigns further, when a real or licensed 
 
 Do not scrape those from other brands.
 
+## Demonstration case studies
+
+Fictional scenarios in `src/content/samples.ts`. Every figure is a model. The pages say so. Do not publish them as client results.
+
+| Brand | Headline | Illustrative figures |
+| --- | --- | --- |
+| Sable Form | Repeat orders, without a discount code | Repeat purchase 19% to 26% (a 38% lift) inside a 90-day model. Discount-tied email revenue 71% to 34%. |
+| Vesper Room | A list that can receive the second bottle | Inbox placement 61% to 94%. Buyer-flow revenue 4.1× a template flow. |
+| Orchard Tin | Eleven days of notice, not a Friday blast | 11 days of notice before the peak. Refill rate among the due segment 22% to 41%. |
+
+The homepage headline “They wanted results, we gave it to them.” is supplied and is flagged on the page as requiring approval. It is not a public claim about these fictional studies.
+
+The same generated photographs are reused on the pillars and the study pages. Worn garments, labelled packaging, and a second product per brand are still the external assets that would raise them.
+
+## Unverified operating model
+
+The comparison table marks these as a proposed Dobrevo Emails model. The checks are not audited. Other agencies are marked “Varies”. No red cross is used, because a universal weakness has not been verified. The 30–90 day row is a target in the supplied criterion, not a guarantee.
+
+- Transparent ROI Model
+- Measurable Results Targeted Within 30–90 Days
+- Streamlined Onboarding Process
+- Saves You Time Instead of Taking It
+- Communication Tailored to Your Needs
+- Real-Time Performance Tracking for Clients
+- Reinvests Profits into A-Players
+
+The Why Dobrevo paragraphs compare the practice with “other agencies”. That comparison is supplied copy. It is not a survey of competitors.
+
+SMS is not listed as an excluded service. The scope of SMS, including whether it is a complementary retention channel in the pricing model, is unconfirmed and must be decided before any public description of it.
+
 ## Illustrative metrics
 
-Invented for layout. Not results.
-
-| Brand | Figure | Label |
-| --- | --- | --- |
-| Sable Form | 38% | Illustrative repeat-purchase lift |
-| Vesper Room | 4.1× | Illustrative flow revenue versus a template |
-| Orchard Tin | 11 days | Illustrative build-up before a peak weekend |
-
-Source: `src/content/samples.ts`.
+The figures above replace the earlier layout-only metrics. They are still invented. Source: `src/content/samples.ts`.
 
 ## Unverified performance claims
 
@@ -105,19 +127,15 @@ These slots are labelled “Supplied copy” in the interface. Do not fill them 
 
 | Slot id | Where |
 | --- | --- |
-| `services-body` | What We Offer |
-| `services-aside` | Services panel |
-| `why-body` | Why Dobrevo Emails |
-| `cases-intro` | Case studies |
 | `book-intro` | Book a Meeting |
 | `faq-body` | FAQ |
 
 Section titles already set from the brief, and not to be rewritten unless the brief changes:
 
 - Our Philosophy
-- What We Offer — Email Marketing
-- Why Dobrevo Emails
-- Case Studies
+- What we offer / Email Marketing
+- Why Dobrevo Emails / We aren't another run-of-the-mill agency
+- They wanted results, we gave it to them.
 - Book a Meeting
 - Frequently Asked Questions
 - Book a meeting

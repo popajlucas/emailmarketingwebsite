@@ -3,7 +3,7 @@ import type { BrandId } from "../content/samples";
 import { campaigns, campaignsFor, type Campaign } from "../content/samples";
 import { SampleFlag } from "./ui";
 
-function CampaignBody({ campaign }: { campaign: Campaign }) {
+export function CampaignBody({ campaign }: { campaign: Campaign }) {
   const photo = <img src={campaign.image} alt={campaign.imageAlt} />;
 
   if (campaign.id === "sable-still") {

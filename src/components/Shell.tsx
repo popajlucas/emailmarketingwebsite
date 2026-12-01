@@ -87,9 +87,9 @@ export function Shell({ children }: { children: ReactNode }) {
   }, [desktop, open]);
 
   useEffect(() => {
-    document.title = pathname.startsWith("/work/")
-      ? "Sample case study — Dobrevo Emails"
-      : pathname === "/work"
+    document.title = pathname.startsWith("/case-studies/") || pathname.startsWith("/work/")
+      ? "Illustrative case study — Dobrevo Emails"
+      : pathname === "/case-studies" || pathname === "/work"
         ? "Case studies — Dobrevo Emails"
         : pathname.startsWith("/legal")
           ? "Legal draft — Dobrevo Emails"
@@ -141,7 +141,9 @@ export function Shell({ children }: { children: ReactNode }) {
               inert={menuOpen ? undefined : true}
             >
               {nav.map((item) => {
-                const current = hash === item.href.slice(1) || (item.href === "/#case-studies" && pathname.startsWith("/work"));
+                const current =
+                  hash === item.href.slice(1) ||
+                  (item.href === "/#case-studies" && (pathname.startsWith("/case-studies") || pathname.startsWith("/work")));
                 return (
                   <Link key={item.href} to={item.href} aria-current={current ? "true" : undefined} onClick={() => setOpen(false)}>
                     {item.label}
@@ -188,7 +190,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 </li>
               ))}
               <li>
-                <Link to="/work">Case study directory</Link>
+                <Link to="/case-studies">Case study directory</Link>
               </li>
             </ul>
           </div>
