@@ -56,44 +56,42 @@ King Midas and the golden touch. The myth is already understood: what he touches
 
 The hero figure is `public/brand/midas.png`. He is a geometric editorial king in royal blue, with a gold crown and ornaments. One hand meets a single envelope. The paper is ivory until the point of contact, where it becomes gold. He is not repeated through the other sections. The Revenue Engine, and its mechanical artwork, are retired.
 
-### The mark
+### The wordmark
 
-Name: the Turning D. A geometric D whose lower rim is gold, so the letter itself carries the touch. It is not a crown, and it is not an envelope.
+The logo is the words Dobrevo Emails and nothing beside them. No symbol, envelope, crown, or monogram sits next to the name. Dobrevo is Plus Jakarta Sans 800. Emails is the same face at 700, in gold on dark backgrounds and in bronze text on light backgrounds. The two words share a baseline.
 
 Files:
 
-- `public/brand/logo-horizontal.svg` — primary horizontal logo, for light backgrounds
+- `public/brand/logo-horizontal.svg` — primary horizontal wordmark, for light backgrounds
 - `public/brand/logo-on-light.svg` — light-background variation
 - `public/brand/logo-on-dark.svg` — dark-background variation
 - `public/brand/logo-mono.svg` — monochrome
-- `public/brand/symbol.svg` — standalone symbol in Signal
-- `public/brand/symbol-mono.svg` — monochrome symbol
-- `public/brand/favicon.svg` and `public/favicon.svg`
+- `public/brand/favicon.svg` and `public/favicon.svg` — a typographic D taken from the wordmark, for the browser tab only
 
-The live logo is `src/components/Logo.tsx`, using the same path as the SVG files, set in Plus Jakarta Sans.
+The live logo is `src/components/Logo.tsx`. King Midas remains the illustrative face of the brand. The favicon initial is not used beside the wordmark.
 
 ### Colour
 
 | Role | Hex | Use |
 | --- | --- | --- |
-| Midnight | `#101C33` | Dominant dark background, button label text |
-| Royal | `#223D66` | Layered planes, the development banner, secondary surfaces |
-| Midnight raised | `#1A3054` | Depth between midnight and royal |
-| Ivory | `#F8F4E9` | Main light background |
-| Ivory deep | `#E7E0CC` | Secondary paper in supporting graphics |
+| Deep midnight | `#080F25` | Dominant dark background, button label text, body text on light |
+| Rich royal | `#16357A` | Broad planes and secondary dark surfaces |
+| Vibrant royal | `#234B96` | Selected angular accents, the development banner, the fourth philosophy panel |
+| Midnight raised | `#101A36` | Depth between midnight and royal |
+| Bright ivory | `#FFF6E8` | Main light background |
+| Ivory deep | `#F3E6CC` | Secondary paper in supporting graphics |
 | White | `#FFFFFF` | Alternate light sections |
-| Gold | `#E5B849` | Primary accent: buttons, emphasis, metrics, the touch |
-| Bronze | `#A8792D` | Illustration shading, rules, the weight under buttons |
-| Gold hover | `#F0CC6E` | Button hover |
-| Bronze text | `#5C4212` | Small accent text on ivory. Bright gold fails there |
-| Text | `#101C33` | Body on light |
-| Muted | `#3E4C63` | Secondary text on light |
-| On dark | `#F8F4E9` | Primary text on midnight |
-| On dark muted | `#C5D0E2` | Secondary text on midnight |
+| On dark | `#FFFCF5` | Primary text on midnight |
+| Electric gold | `#FFC83D` | Buttons, emphasis, metrics, the word Emails on dark |
+| Bronze | `#A8792D` | The weight under buttons, and the antique gold already inside the King Midas illustration |
+| Gold hover | `#FFE07A` | Button hover |
+| Bronze text | `#6B4A12` | Small accent text and the word Emails on ivory. Bright gold fails there |
+| Muted | `#334056` | Secondary text on light |
+| On dark muted | `#D5DEEE` | Secondary text on midnight |
 | Success | `#1F7A46` | Confirmation |
 | Error | `#C62828` | Errors, when forms need them |
 
-Button labels are midnight on gold. Gold on midnight is used for large emphasis and for small text on dark sections. Small accent text on ivory uses bronze text, because gold on ivory does not clear contrast. Gold is reserved for the touch, the buttons, selected emphasis, and the mark's rim.
+Button labels are deep midnight on electric gold, about 12:1. Gold on midnight clears contrast for both large emphasis and small text. Small accent text on ivory uses bronze text, because `#FFC83D` on ivory is about 1.5:1. The illustration keeps its antique gold and bronze. The interface gold is brighter on purpose, and it is reserved for the touch, the buttons, the statistics, and the word Emails.
 
 ### Type
 
@@ -102,7 +100,7 @@ Button labels are midnight on gold. Gold on midnight is used for large emphasis 
 
 | Style | Size | Notes |
 | --- | --- | --- |
-| Hero headline | `clamp(3.1rem, 5.5vw, 4.9rem)` | Plus Jakarta 800, tracking `-0.03em`, line-height `1.02` |
+| Hero headline | `clamp(2.6rem, 3.25vw, 3.9rem)` | Plus Jakarta 800, tracking `-0.03em`, line-height `1.02`. The measure stays wide enough for the supplied sentence |
 | Section heading | `clamp(2.2rem, 4.4vw, 3.7rem)` | Plus Jakarta 800 |
 | Subheading | `clamp(1.45rem, 2vw, 1.85rem)` | Plus Jakarta 800 |
 | Eyebrow | `0.75rem` | Manrope 700, uppercase, tracking `0.16em` |
@@ -118,7 +116,7 @@ Tokens are in `src/styles.css`.
 - Full-bleed section backgrounds, container aligned inside.
 - Rhythm: midnight hero, ivory showcase, white philosophy, midnight services, ivory why, white case studies, midnight booking, ivory FAQ, midnight footer.
 - Transitions: an asymmetric shear between major bands. Direction alternates.
-- Buttons: 12px radius, tall, weight 800. Primary is gold with a bronze base and midnight text. Secondary is an outline. Hover lifts when motion is allowed. Focus shows a midnight outline plus a gold ring.
+- Buttons: 12px radius, tall, weight 800. Primary is electric gold with a bronze base, midnight text, and a chevron. Secondary is an outline, without the chevron. Hover lifts and advances the chevron when motion is allowed. Focus shows a midnight outline plus a gold ring.
 - Every meeting button links to `/#book`.
 - Hero artwork is the King Midas illustration, placed directly in the right column, not inside a frame. Lighter royal folds keep the robe separate from the midnight field, and a royal plane sits behind him. The envelope runs from ivory to gold at the hand. The headline, the two supporting paragraphs, the unverified 150+ and $270M+ figures, and the two calls to action sit in the left column. “Book a meeting” scrolls to `/#book`. “Explore case studies” goes to `/work`.
 - The showcase is a short horizontal rail of concept emails for the three fictional brands. The heading is “Selected concept email designs”. A dialog opens the full campaign. The campaigns keep each brand’s own colours.
@@ -184,3 +182,7 @@ The artistic concept is King Midas and the golden touch. The palette is midnight
 ### Stage 4
 
 Hero, showcase, and Our Philosophy now use the supplied copy. The hero figures and the philosophy performance claims stay marked unverified. Nine concept emails live in `src/content/samples.ts` and render from `src/components/Emails.tsx`, with generated concept photographs in `public/brand/campaigns/`. Services, why, case studies, booking, FAQ, and the footer still wait for their supplied copy.
+
+### Stage 5
+
+The palette is deeper midnight, richer royal planes, a vibrant royal accent, and a brighter gold. The Turning D symbol is retired. The logo is a typography-only wordmark, Dobrevo in 800 and Emails in 700. The favicon is a D from that wordmark. King Midas, the section layouts, and the supplied copy are unchanged.

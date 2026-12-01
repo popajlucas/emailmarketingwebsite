@@ -29,7 +29,7 @@ export function Shear({ fill, flip = false }: { fill: string; flip?: boolean }) 
   return (
     <svg className="shear" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
       <polygon points={points} fill={fill} />
-      <polyline points={edge} fill="none" stroke="#E5B849" strokeWidth="5" />
+      <polyline points={edge} fill="none" stroke="var(--signal)" strokeWidth="6" />
     </svg>
   );
 }
