@@ -4,13 +4,25 @@
  * Do not set this to false until PLACEHOLDERS.md is cleared and the copy
  * in later prompts has been approved.
  */
+export const business = {
+  legalName: "Dobrevo Emails",
+  contactEmail: "hello@dobrevo.example",
+  registrationNumber: "",
+  registeredAddress: "",
+  jurisdiction: "",
+  phone: "",
+} as const;
+
 export const site = {
-  name: "Dobrevo Emails",
+  name: business.legalName,
   shortName: "Dobrevo",
   developmentMode: true,
   description: "Development preview of the Dobrevo Emails website.",
-  email: "hello@dobrevoemails.com",
-  socials: ["Instagram", "LinkedIn"],
+  email: business.contactEmail,
+  socials: [
+    { name: "Instagram", href: "" },
+    { name: "YouTube", href: "" },
+  ],
 } as const;
 
 export const nav = [
@@ -23,8 +35,8 @@ export const nav = [
 export const bookHref = "/#book";
 
 export const legalLinks = [
-  { href: "/legal/privacy", label: "Privacy" },
-  { href: "/legal/terms", label: "Terms" },
+  { href: "/legal/privacy", label: "Privacy Policy" },
+  { href: "/legal/terms", label: "Terms and Conditions" },
   { href: "/legal/disclaimer", label: "Disclaimer" },
 ] as const;
 

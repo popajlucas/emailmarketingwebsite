@@ -3,7 +3,9 @@ import { BookingCalendar } from "../components/Booking";
 import { CasePillars } from "../components/CasePillars";
 import { CampaignRail } from "../components/Emails";
 import { Midas } from "../components/Midas";
-import { BookButton, CopySlot } from "../components/ui";
+import { FaqList } from "../components/Faq";
+import { BookButton } from "../components/ui";
+import { bookingConfig } from "../booking/config";
 import { site } from "../config";
 import { comparisonCriteria, sampleStudies } from "../content/samples";
 
@@ -25,6 +27,16 @@ const outside = [
   "Influencer marketing.",
   "Public relations.",
 ];
+
+function Mark() {
+  return (
+    <span className="qualify-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M5 12.5 9.2 16.7 19 7" />
+      </svg>
+    </span>
+  );
+}
 
 function CompareMark({ tone }: { tone: "yes" | "no" }) {
   if (tone === "no" && !site.developmentMode) {
@@ -271,31 +283,90 @@ export function Home() {
         </div>
       </section>
 
-      <section className="band band-ink reveal" id="book">
-        <div className="container split">
-          <div>
-            <p className="eyebrow">15-minute audit</p>
-            <h2>Book a Meeting</h2>
-            <div className="angelo">
-              <img src="/brand/angelo.svg" width="96" height="96" alt="" />
-              <div>
-                <h3>Angelo</h3>
-                <p className="footer-note">Placeholder portrait. Neutral grey, not a photograph.</p>
-              </div>
-            </div>
-            <CopySlot id="book-intro" label="Booking introduction" />
+      <section className="band band-white book reveal" id="book">
+        <div className="container book-layout">
+          <div className="book-intro">
+            <img className="angelo" src={bookingConfig.avatar} width="136" height="136" alt="Angelo" />
+            <p className="eyebrow">Schedule your call with Angelo</p>
+            <h2>Free 15-Minute Email Marketing Audit Call</h2>
+            <p>
+              By the end of this audit call, you will have a clear understanding of the untapped revenue potential
+              within your business and the next steps you can take to generate consistent, reliable revenue through
+              strategic email marketing.
+            </p>
+            <p>
+              We'll identify missed revenue opportunities, areas for improvement and how you can turn more subscribers
+              into loyal, repeat customers without increasing your advertising spend.
+            </p>
+            <p>
+              Find a time on Angelo’s calendar to schedule your free audit call today. We look forward to speaking with
+              you soon!
+            </p>
           </div>
           <BookingCalendar />
+          <div className="book-qualify">
+            <h3>This audit call is perfect for:</h3>
+            <ul>
+              <li>
+                <Mark />
+                <span>
+                  Businesses looking to turn their email list into a <strong>consistent and profitable revenue stream</strong>.
+                </span>
+              </li>
+              <li>
+                <Mark />
+                <span>
+                  Businesses looking to increase <strong>customer lifetime value</strong> and generate more repeat purchases.
+                </span>
+              </li>
+              <li>
+                <Mark />
+                <span>
+                  Businesses looking to understand their <strong>untapped revenue potential</strong> through email marketing and automation.
+                </span>
+              </li>
+              <li>
+                <Mark />
+                <span>
+                  Businesses looking to capitalise on <strong>major seasonal sales opportunities</strong> such as Black Friday, Cyber Monday, Christmas and New Year’s Day through high-converting, strategically timed email campaigns.
+                </span>
+              </li>
+              <li>
+                <Mark />
+                <span>
+                  Businesses looking to implement <strong>high-converting email campaigns</strong> and automated flows.
+                </span>
+              </li>
+              <li>
+                <Mark />
+                <span>
+                  Businesses looking to increase <strong>customer retention</strong> and reduce their reliance on paid advertising.
+                </span>
+              </li>
+              <li>
+                <Mark />
+                <span>
+                  Businesses looking to <strong>maximise revenue</strong> from their existing traffic and customer base.
+                </span>
+              </li>
+              <li>
+                <Mark />
+                <span>
+                  Businesses looking for a reliable email marketing agency that will <strong>make their company a priority</strong>.
+                </span>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section className="band band-bone reveal" id="faq">
+      <section className="band band-bone faq reveal" id="faq">
         <div className="container faq-layout">
           <div>
-            <p className="eyebrow">Questions</p>
+            <p className="eyebrow">Your questions, answered</p>
             <h2>Frequently Asked Questions</h2>
           </div>
-          <CopySlot id="faq-body" label="Questions and answers" />
+          <FaqList />
         </div>
       </section>
     </>

@@ -105,32 +105,29 @@ Our Philosophy, inside the supplied paragraphs:
 
 | Item | Current value | Status |
 | --- | --- | --- |
-| Email | hello@dobrevoemails.com | Unverified placeholder |
-| Instagram | Label only, no URL | Not connected |
-| LinkedIn | Label only, no URL | Not connected |
-| Phone | None | Missing |
-| Address | None | Missing |
+| Email | hello@dobrevo.example | Reserved example. Replace in `src/config.ts` |
+| Instagram | Name and icon, no URL | Not connected |
+| YouTube | Name and icon, no URL | Not connected |
+| Phone | None | Do not invent one |
+| Address | None | Do not invent one |
+| Registration | None | Do not invent one |
+| Jurisdiction | None | Do not invent one |
 
 ## People
 
-Angelo is named because the booking section needs a portrait. `public/brand/angelo.svg` is a grey silhouette. Role, biography, and a real photograph are missing. Do not invent them.
+Angelo is named because the booking section needs a portrait. `public/brand/angelo.svg` is a grey circular silhouette. It is not a photograph. Role, biography, and a real photograph are missing. Do not invent them. Replace the file at the same path, or change `avatar` in `src/booking/config.ts`.
 
 ## Booking
 
-`src/components/Booking.tsx` is a demonstration calendar. Choosing a day and “Hold this slot” schedules nothing and sends nothing. A real calendar, host, and confirmation email are not connected.
+`src/components/Booking.tsx` runs a demonstration. Date, time, time zone, the qualification form, review, and the confirmation screen are interactive. Nothing is scheduled, emailed, or stored. The confirmation says so. `fail@example.com` is a development hook that shows the error state. The production confirmation sentences live in `src/booking/config.ts` and must not be shown as a real booking until a provider creates the appointment and sends the email. See `BOOKING_SETUP.md`.
 
 ## Legal
 
-`/legal/privacy`, `/legal/terms`, and `/legal/disclaimer` are section scaffolds. The sentences on those pages say they are drafts. They are not a privacy policy, terms, or disclaimer.
+`/legal/privacy`, `/legal/terms`, and `/legal/disclaimer` are drafts inside the site chrome. They name the unconfirmed business fields. They are not a privacy policy, terms, or disclaimer, and they do not claim compliance.
 
 ## Copy still to be supplied
 
-These slots are labelled “Supplied copy” in the interface. Do not fill them with invented marketing.
-
-| Slot id | Where |
-| --- | --- |
-| `book-intro` | Book a Meeting |
-| `faq-body` | FAQ |
+The booking introduction and the FAQ answers from Prompt 4 are now on the page. Do not invent further marketing.
 
 Section titles already set from the brief, and not to be rewritten unless the brief changes:
 
@@ -146,6 +143,10 @@ Section titles already set from the brief, and not to be rewritten unless the br
 
 - Replace or approve every row above.
 - Replace the demonstration red crosses, or substantiate them. Turning `developmentMode` off switches those cells to “Varies” and does not by itself make the comparison publishable.
+- Connect a real scheduling provider, confirmation email, and calendar invitation. See `BOOKING_SETUP.md`.
+- Replace `hello@dobrevo.example`, add real social URLs, and confirm the legal identity in `BUSINESS_SETUP.md`.
+- Replace the legal drafts with approved text.
+- Replace Angelo’s silhouette when a photograph exists.
 - Set `site.developmentMode` to `false`.
 - Remove the robots noindex tag in `index.html`.
-- Only then is a public deploy appropriate.
+- Only then is a public deploy appropriate. The preview banner and `noindex` are not an access control.
