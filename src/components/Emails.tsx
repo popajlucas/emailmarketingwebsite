@@ -1,7 +1,6 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { BrandId } from "../content/samples";
 import { campaigns, campaignsFor, type Campaign } from "../content/samples";
-import { SampleFlag } from "./ui";
 
 export function CampaignBody({ campaign }: { campaign: Campaign }) {
   const photo = <img src={campaign.image} alt={campaign.imageAlt} />;
@@ -142,11 +141,29 @@ export function CampaignBody({ campaign }: { campaign: Campaign }) {
   );
 }
 
+const galleryOrder = [
+  "sable-still",
+  "orchard-out",
+  "vesper-bottle",
+  "sable-cut",
+  "vesper-evening",
+  "orchard-plan",
+  "vesper-note",
+  "orchard-how",
+  "sable-welcome",
+];
+
 export function CampaignRail() {
   const [openId, setOpenId] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const drag = useRef({ active: false, x: 0, scroll: 0, moved: false, lastX: 0, lastT: 0, velocity: 0 });
+  const frame = useRef(0);
   const titleId = useId();
   const open = campaigns.find((campaign) => campaign.id === openId) ?? null;
+  const gallery = galleryOrder
+    .map((id) => campaigns.find((item) => item.id === id))
+    .filter((item): item is Campaign => Boolean(item));
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -155,28 +172,115 @@ export function CampaignRail() {
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (el) el.scrollLeft = 72;
+    return () => cancelAnimationFrame(frame.current);
+  }, []);
+
+  function onPointerDown(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    const el = scrollerRef.current;
+    if (!el) return;
+    cancelAnimationFrame(frame.current);
+    drag.current = {
+      active: true,
+      x: event.clientX,
+      scroll: el.scrollLeft,
+      moved: false,
+      lastX: event.clientX,
+      lastT: event.timeStamp,
+      velocity: 0,
+    };
+    el.setPointerCapture(event.pointerId);
+    el.classList.add("is-dragging");
+  }
+
+  function onPointerMove(event: PointerEvent<HTMLDivElement>) {
+    const state = drag.current;
+    if (!state.active) return;
+    const el = scrollerRef.current;
+    if (!el) return;
+    const dx = event.clientX - state.x;
+    if (Math.abs(dx) > 6) state.moved = true;
+    if (!state.moved) return;
+    el.scrollLeft = state.scroll - dx;
+    const dt = Math.max(16, event.timeStamp - state.lastT);
+    state.velocity = (state.lastX - event.clientX) / dt;
+    state.lastX = event.clientX;
+    state.lastT = event.timeStamp;
+  }
+
+  function onPointerUp(event: PointerEvent<HTMLDivElement>) {
+    const state = drag.current;
+    if (!state.active) return;
+    state.active = false;
+    const el = scrollerRef.current;
+    if (el?.hasPointerCapture(event.pointerId)) el.releasePointerCapture(event.pointerId);
+    el?.classList.remove("is-dragging");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!el || reduced || Math.abs(state.velocity) < 0.05) return;
+    let velocity = Math.max(-24, Math.min(24, state.velocity * 16));
+    const step = () => {
+      velocity *= 0.92;
+      el.scrollLeft += velocity;
+      if (Math.abs(velocity) > 0.4) frame.current = requestAnimationFrame(step);
+    };
+    frame.current = requestAnimationFrame(step);
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const distance = Math.round(el.clientWidth * 0.55);
+    if (event.key === "ArrowRight") {
+      el.scrollBy({ left: distance, behavior: "smooth" });
+      event.preventDefault();
+    }
+    if (event.key === "ArrowLeft") {
+      el.scrollBy({ left: -distance, behavior: "smooth" });
+      event.preventDefault();
+    }
+  }
+
   return (
     <>
-      <div className="rail-wrap">
-        <div className="rail">
-          {["sable-still", "vesper-bottle", "orchard-out", "sable-cut", "vesper-note", "orchard-plan", "sable-welcome", "vesper-evening", "orchard-how"]
-            .map((id) => campaigns.find((item) => item.id === id))
-            .filter((item): item is Campaign => Boolean(item))
-            .map((campaign) => (
-            <article key={campaign.id} className={`rail-card rail-${campaign.brandId}`}>
-              <button type="button" onClick={() => setOpenId(campaign.id)} aria-haspopup="dialog">
-                <span className="rail-flag">Concept · {campaign.kind}</span>
-                <span className="rail-frame" aria-hidden="true">
-                  <CampaignBody campaign={campaign} />
-                </span>
-                <span className="rail-meta">
-                  <strong>{campaign.brand}</strong>
-                  {campaign.subject}
-                </span>
-              </button>
-            </article>
-          ))}
-        </div>
+      <p className="drag-hint" id="gallery-hint">
+        Drag to see more
+      </p>
+      <div
+        className="strip"
+        ref={scrollerRef}
+        tabIndex={0}
+        role="region"
+        aria-label="Concept email designs"
+        aria-describedby="gallery-hint"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        onKeyDown={onKeyDown}
+        onClickCapture={(event) => {
+          if (!drag.current.moved) return;
+          event.preventDefault();
+          event.stopPropagation();
+          drag.current.moved = false;
+        }}
+      >
+        {gallery.map((campaign) => (
+          <button
+            key={campaign.id}
+            type="button"
+            className={`strip-mail strip-${campaign.id}`}
+            aria-haspopup="dialog"
+            aria-label={`${campaign.brand}. ${campaign.subject}`}
+            onClick={() => setOpenId(campaign.id)}
+          >
+            <span className="strip-scale" aria-hidden="true">
+              <CampaignBody campaign={campaign} />
+            </span>
+          </button>
+        ))}
       </div>
       <dialog
         ref={dialogRef}
@@ -187,7 +291,6 @@ export function CampaignRail() {
         {open ? (
           <div className="campaign-dialog-inner">
             <header>
-              <SampleFlag>Concept</SampleFlag>
               <p id={titleId}>
                 {open.brand}. {open.subject}
               </p>
@@ -195,9 +298,6 @@ export function CampaignRail() {
                 Close
               </button>
             </header>
-            <p className="campaign-note">
-              Demonstration campaign for a fictional brand. Not a Dobrevo Emails client.
-            </p>
             <CampaignBody campaign={open} />
           </div>
         ) : null}

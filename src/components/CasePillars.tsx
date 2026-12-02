@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ClientLockup } from "./Clients";
-import { SampleFlag } from "./ui";
 import { campaignsFor, type SampleStudy } from "../content/samples";
 
 export function CasePillars({ studies }: { studies: SampleStudy[] }) {
@@ -24,7 +23,7 @@ export function CasePillars({ studies }: { studies: SampleStudy[] }) {
         return (
           <article
             key={study.slug}
-            className={open ? `pillar is-open pillar-${study.brandId}` : `pillar pillar-${study.brandId}`}
+            className={open ? "pillar is-open" : "pillar"}
             onMouseEnter={() => {
               if (!stacked) setActive(index);
             }}
@@ -32,31 +31,27 @@ export function CasePillars({ studies }: { studies: SampleStudy[] }) {
               if (!stacked) setActive(index);
             }}
           >
-            <button
-              type="button"
-              className="pillar-spine"
-              aria-expanded={open}
-              tabIndex={stacked || open ? -1 : 0}
-              onClick={() => setActive(index)}
-            >
-              <span className="pillar-spine-name">{study.brand}</span>
-            </button>
-            <div className="pillar-body">
-              <div className="pillar-copy">
+            <div className="pillar-copy">
+              <div className="pillar-copy-inner">
                 <ClientLockup id={study.brandId} />
-                <p className="pillar-flag">
-                  <SampleFlag>Illustrative</SampleFlag>
-                </p>
                 <h3>{study.title}</h3>
                 <p>{study.summary}</p>
-                <Link className="btn btn-secondary" to={`/case-studies/${study.slug}`} tabIndex={open ? 0 : -1}>
+                <Link className="btn" to={`/case-studies/${study.slug}`} tabIndex={open ? 0 : -1}>
                   Read case study
                 </Link>
               </div>
-              {image ? (
-                <img src={image.image} alt={image.imageAlt} />
-              ) : null}
             </div>
+            <button
+              type="button"
+              className="pillar-face"
+              aria-expanded={open}
+              aria-label={open ? `${study.brand}, selected` : `Show the ${study.brand} case study`}
+              tabIndex={stacked ? -1 : 0}
+              onClick={() => setActive(index)}
+            >
+              {image ? <img src={image.image} alt="" /> : null}
+              <span>{study.brand}</span>
+            </button>
           </article>
         );
       })}

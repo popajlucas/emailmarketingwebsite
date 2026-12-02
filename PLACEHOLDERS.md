@@ -12,7 +12,7 @@ Used in the showcase, the homepage pillars, and `/case-studies`. They are not th
 | Vesper Room | Fragrance | `vesper-room` | The bottle you opened |
 | Orchard Tin | Supplements | `orchard-tin` | Before it runs out |
 
-These are not clients. Do not remove the sample flags until real brands replace them.
+These are not clients. The development banner is what identifies them in the preview. Do not present them as clients when that banner is removed.
 
 Their colours inside the email art (rust, green, ochre) are sample-brand colours, not the Dobrevo palette.
 
@@ -52,7 +52,7 @@ Do not scrape those from other brands.
 
 ## Demonstration case studies
 
-Fictional scenarios in `src/content/samples.ts`. Every figure is a model. The pages say so. Do not publish them as client results.
+Fictional scenarios in `src/content/samples.ts`. Every figure is a model. Do not publish them as client results. The preview banner covers the directory and the study pages. There is no separate badge on those pages.
 
 | Brand | Headline | Illustrative figures |
 | --- | --- | --- |
@@ -60,13 +60,15 @@ Fictional scenarios in `src/content/samples.ts`. Every figure is a model. The pa
 | Vesper Room | A list that can receive the second bottle | Inbox placement 61% to 94%. Buyer-flow revenue 4.1× a template flow. |
 | Orchard Tin | Eleven days of notice, not a Friday blast | 11 days of notice before the peak. Refill rate among the due segment 22% to 41%. |
 
-The homepage headline “They wanted results, we gave it to them.” is supplied and is flagged on the page as requiring approval. It is not a public claim about these fictional studies.
+The homepage headline “They wanted results, we gave it to them.” is supplied and is kept for this private preview. It needs genuine supporting case studies before public use. It is not a public claim about these fictional studies. The eyebrow above it is “Our Case Studies”.
 
 The same generated photographs are reused on the pillars and the study pages. Worn garments, labelled packaging, and a second product per brand are still the external assets that would raise them.
 
 ## Unverified operating model
 
-The comparison table marks these as a proposed Dobrevo Emails model. The checks are not audited. Other agencies are marked “Varies”. No red cross is used, because a universal weakness has not been verified. The 30–90 day row is a target in the supplied criterion, not a guarantee.
+The comparison table is a proposed Dobrevo Emails model. The checks are not audited. The 30–90 day row is a target in the supplied criterion, not a guarantee.
+
+While `site.developmentMode` is true, every row shows a green tick under Dobrevo Emails and a red cross under Other agencies. That pair is a private demonstration so the comparison can be reviewed visually. It is not a verified finding about other agencies. The screen-reader caption says so. Setting `developmentMode` to false replaces the red cross with the word “Varies”. Do not turn the preview off, and do not deploy, until each negative comparison is either substantiated or replaced with an accurate description of the difference in operating models.
 
 - Transparent ROI Model
 - Measurable Results Targeted Within 30–90 Days
@@ -86,7 +88,7 @@ The figures above replace the earlier layout-only metrics. They are still invent
 
 ## Unverified performance claims
 
-Shown in the development preview and labelled unverified. They are not audited results. Verify or replace them before any public deployment.
+Shown in the development preview without an inline badge. The banner at the top of every page, and this file, are what identify them. They are not audited results. Verify or replace them before any public deployment.
 
 Hero, split into two figures, wording kept:
 
@@ -143,6 +145,7 @@ Section titles already set from the brief, and not to be rewritten unless the br
 ## Launch checks
 
 - Replace or approve every row above.
+- Replace the demonstration red crosses, or substantiate them. Turning `developmentMode` off switches those cells to “Varies” and does not by itself make the comparison publishable.
 - Set `site.developmentMode` to `false`.
 - Remove the robots noindex tag in `index.html`.
 - Only then is a public deploy appropriate.

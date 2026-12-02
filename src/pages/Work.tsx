@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ClientLockup } from "../components/Clients";
-import { BookButton, SampleFlag } from "../components/ui";
+import { BookButton } from "../components/ui";
 import { campaignsFor, sampleStudies } from "../content/samples";
 
 export function Work() {
@@ -9,10 +9,6 @@ export function Work() {
       <div className="container">
         <p className="eyebrow">Directory</p>
         <h1>Case Studies</h1>
-        <p className="sample-banner">
-          <SampleFlag>Illustrative</SampleFlag>
-          Three fictional brands. The strategies and figures are models for the layout. They are not Dobrevo Emails client results.
-        </p>
         <div className="directory">
           {sampleStudies.map((study) => {
             const image = campaignsFor(study.brandId)[0];

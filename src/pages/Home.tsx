@@ -3,7 +3,8 @@ import { BookingCalendar } from "../components/Booking";
 import { CasePillars } from "../components/CasePillars";
 import { CampaignRail } from "../components/Emails";
 import { Midas } from "../components/Midas";
-import { BookButton, CopySlot, SampleFlag } from "../components/ui";
+import { BookButton, CopySlot } from "../components/ui";
+import { site } from "../config";
 import { comparisonCriteria, sampleStudies } from "../content/samples";
 
 const capabilities = [
@@ -25,62 +26,66 @@ const outside = [
   "Public relations.",
 ];
 
+function CompareMark({ tone }: { tone: "yes" | "no" }) {
+  if (tone === "no" && !site.developmentMode) {
+    return <span className="varies">Varies</span>;
+  }
+  return (
+    <span className={tone === "yes" ? "mark mark-yes" : "mark mark-no"}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        {tone === "yes" ? <path d="M5 12.5 9.2 16.7 19 7" /> : <path d="M6 6 18 18M18 6 6 18" />}
+      </svg>
+      <span className="sr-only">
+        {tone === "yes" ? "Shown in the development preview" : "Demonstration contrast, not a verified finding"}
+      </span>
+    </span>
+  );
+}
+
 export function Home() {
   return (
     <>
       <section className="band band-ink hero reveal" id="top">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow">Dobrevo Emails</p>
-            <h1 className="display">
-              We help established e-commerce brands turn email marketing into their{" "}
-              <em>most profitable revenue stream.</em>
-            </h1>
-            <div className="hero-support">
-              <p>Stop wasting time and money on faulty and ineffective email campaigns.</p>
-              <p>
-                Sit back and watch your CLV skyrocket, your reliance on paid acquisition fall and your
-                conversion rate jump with Dobrevo Emails. We write emails people buy from.
-              </p>
-            </div>
-            <div className="proof">
-              <p className="proof-note">
-                <SampleFlag>Unverified</SampleFlag>
-                Development figures. Not audited.
-              </p>
-              <div className="proof-row">
+        <div className="hero-stage">
+          <div className="container hero-grid">
+            <div className="hero-copy">
+              <p className="eyebrow">Dobrevo Emails</p>
+              <h1 className="display">
+                We help established <span className="nowrap">e-commerce</span> brands turn email marketing into their{" "}
+                <em>most profitable revenue stream.</em>
+              </h1>
+              <div className="hero-support">
+                <p>Stop wasting time and money on faulty and ineffective email campaigns.</p>
                 <p>
-                  <span>Trusted by</span>
-                  <strong>150+</strong>
-                  <span>brands</span>
-                </p>
-                <p>
-                  <strong>$270M+</strong>
-                  <span>generated for our clients</span>
+                  Sit back and watch your CLV skyrocket, your reliance on paid acquisition fall and your
+                  conversion rate jump with Dobrevo Emails. We write emails people buy from.
                 </p>
               </div>
+              <div className="proof">
+                <div className="proof-row">
+                  <p>
+                    <strong>150+</strong>
+                    <span>Trusted by brands</span>
+                  </p>
+                  <p>
+                    <strong>$270M+</strong>
+                    <span>generated for our clients</span>
+                  </p>
+                </div>
+              </div>
+              <div className="actions">
+                <BookButton />
+                <Link className="btn btn-secondary" to="/case-studies">
+                  Explore case studies
+                </Link>
+              </div>
             </div>
-            <div className="actions">
-              <BookButton />
-              <Link className="btn btn-secondary" to="/case-studies">
-                Explore case studies
-              </Link>
+            <div className="hero-art">
+              <Midas />
             </div>
-          </div>
-          <div className="hero-art">
-            <Midas />
           </div>
         </div>
-      </section>
-      <section className="band band-bone showcase reveal" id="showcase">
-        <div className="container">
-          <div className="showcase-head">
-            <h2>Selected concept email designs</h2>
-            <p>
-              <SampleFlag>Concept</SampleFlag>
-              Fictional brands. Not Dobrevo Emails clients.
-            </p>
-          </div>
+        <div className="hero-gallery" id="showcase">
           <CampaignRail />
         </div>
       </section>
@@ -89,10 +94,6 @@ export function Home() {
         <div className="container philosophy-layout">
           <div className="phil-head">
             <h2>Our Philosophy</h2>
-            <p className="unverified-line">
-              <SampleFlag>Unverified</SampleFlag>
-              Historical claims below are not audited.
-            </p>
             <p>
               Here at Dobrevo Emails, we are 100% results-oriented. We've helped generate millions of
               dollars in email ROI, turned email into the top sales channel for our clients and designed
@@ -183,9 +184,10 @@ export function Home() {
             <ul className="outside-list">
               {outside.map((item) => (
                 <li key={item}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M6 6l12 12M18 6L6 18" />
+                  <svg className="mark mark-no" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6 18 18M18 6 6 18" />
                   </svg>
+                  <span className="sr-only">Not offered. </span>
                   {item}
                 </li>
               ))}
@@ -201,19 +203,17 @@ export function Home() {
         <div className="container">
           <div className="why-head">
             <p className="eyebrow">Why Dobrevo Emails</p>
-            <h2>We aren't another run-of-the-mill agency</h2>
+            <h2>
+              We aren't another <span className="nowrap">run-of-the-mill</span> agency
+            </h2>
           </div>
           <div className="why-layout">
             <div className="compare-wrap">
-              <p className="compare-note">
-                <SampleFlag>Unverified</SampleFlag>
-                Proposed operating model. The checks are not audited. Other agencies vary. The 30–90 day row is a
-                target, not a guarantee.
-              </p>
-              <table className="compare">
+              <table className={site.developmentMode ? "compare compare-demo" : "compare"}>
                 <caption className="sr-only">
-                  Proposed Dobrevo Emails operating model compared with other agencies. Checks are not audited.
-                  Other agencies are marked Varies.
+                  {site.developmentMode
+                    ? "Development preview comparison. Green ticks and red crosses illustrate a contrast for review. They are not audited findings. The 30 to 90 day row is a target, not a guarantee."
+                    : "Proposed Dobrevo Emails operating model. Other agencies vary. The 30 to 90 day row is a target, not a guarantee."}
                 </caption>
                 <thead>
                   <tr>
@@ -227,15 +227,10 @@ export function Home() {
                     <tr key={criterion}>
                       <th scope="row">{criterion}</th>
                       <td data-label="Dobrevo Emails">
-                        <span className="yes">
-                          <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M5 12.5l4.2 4.2L19 7" />
-                          </svg>
-                          <span className="sr-only">Proposed</span>
-                        </span>
+                        <CompareMark tone="yes" />
                       </td>
                       <td data-label="Other agencies">
-                        <span className="varies">Varies</span>
+                        <CompareMark tone="no" />
                       </td>
                     </tr>
                   ))}
@@ -263,10 +258,7 @@ export function Home() {
       <section className="band band-ink cases reveal" id="case-studies">
         <div className="container">
           <div className="cases-head">
-            <p className="pillar-flag">
-              <SampleFlag>Requires approval</SampleFlag>
-              Demonstration headline. The studies are fictional and this line is not a public claim.
-            </p>
+            <p className="eyebrow">Our Case Studies</p>
             <h2>They wanted results, we gave it to them.</h2>
           </div>
           <CasePillars studies={sampleStudies} />

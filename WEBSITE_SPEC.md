@@ -114,18 +114,19 @@ Tokens are in `src/styles.css`.
 
 - Content width: 1440px on large screens, with the gutter tightening on smaller ones.
 - Full-bleed section backgrounds, container aligned inside.
-- Rhythm: midnight hero, ivory showcase, white philosophy, midnight services, white differentiation, raised-midnight case studies, midnight booking, ivory FAQ, midnight footer.
-- Section boundaries are straight and horizontal. The diagonal shear between bands is retired. Geometric planes, hatches, and corner marks stay inside a section. Two midnight bands meet with a gold horizontal rule, on the booking section.
+- Rhythm: one midnight landing (hero and the email gallery), white philosophy, midnight services, white differentiation, midnight case studies, midnight booking, ivory FAQ, midnight footer.
+- Section boundaries are straight and horizontal. The diagonal shear is retired, and the corner wedges that used to meet a section edge (services, booking, FAQ) are gone. Geometric planes stay inside the hero illustration column. Hatches stay inside their section. Principle-panel corners stay inside the panels. Two midnight bands meet with a gold horizontal rule, on the booking section. The hero and the email gallery are the exception: they share one midnight field and have no join.
 - Buttons: 12px radius, tall, weight 800. Primary is electric gold with a bronze base, midnight text, and a chevron. Secondary is an outline, without the chevron. Hover lifts and advances the chevron when motion is allowed. Focus shows a midnight outline plus a gold ring.
 - Every meeting button links to `/#book`.
-- Hero artwork is the King Midas illustration, placed directly in the right column, not inside a frame. Lighter royal folds keep the robe separate from the midnight field, and a royal plane sits behind him. The envelope runs from ivory to gold at the hand. The headline, the two supporting paragraphs, the unverified 150+ and $270M+ figures, and the two calls to action sit in the left column. “Book a meeting” scrolls to `/#book`. “Explore case studies” goes to `/case-studies`.
-- The showcase is a short horizontal rail of concept emails for the three fictional brands. The heading is “Selected concept email designs”. A dialog opens the full campaign. The campaigns keep each brand’s own colours.
+- Hero artwork is the King Midas illustration, placed directly in the right column, not inside a frame. Lighter royal folds keep the robe separate from the midnight field, and the royal planes sit behind him, inside the art column. The envelope runs from ivory to gold at the hand. The headline, the two supporting paragraphs, the unverified 150+ and $270M+ figures, and the two calls to action sit in the left column. The figures share one baseline, with the descriptions underneath. “e-commerce” is kept on one line. “Book a meeting” scrolls to `/#book`. “Explore case studies” goes to `/case-studies`.
+- The email gallery is the bottom of that same midnight landing, not a separate band. It runs the full viewport width. Concept emails sit edge to edge, about 312px tall on a laptop, with the first and last designs cropped by the screen. A short “Drag to see more” line sits above them. Mouse drag, touch swipe, trackpad, and arrow keys move the row. The scrollbar is hidden. A click that is not a drag opens the campaign. The campaigns keep each brand’s own colours. There is no showcase heading, caption, or card.
 - Our Philosophy is a two-column section on white. Four operating-principle panels stack on the left. The supplied paragraphs, the emphasised invitation, and “Speak to our team today” sit on the right and scroll to `/#book`. The decorative envelope plane has been removed.
-- Services is a midnight two-column section. The left side is the supplied specialisation copy and a compact capability list. The right side is “Excellence demands focus.” and the services outside the practice, each marked with a cross. “Speak to our team today” scrolls to `/#book`.
-- Why Dobrevo Emails is a white section. A comparison table sits on the left: seven supplied criteria, a green check for the proposed Dobrevo model, and “Varies” for other agencies. The checks are labelled unverified. The supplied paragraphs and “Speak with our team today” sit on the right.
-- Case studies use three expanding pillars. The first is open. Hover or focus opens another and the row keeps its height. Below 980px the pillars stack and each study is fully readable. “Book a meeting” and “See all case studies” sit under the row. The homepage headline is flagged as requiring approval.
+- Services is one midnight composition. The left side is the supplied specialisation copy and a compact capability list. “Excellence demands focus.” and the excluded services sit in the same field, without a separate card. Each exclusion has a red cross. “Speak to our team today” scrolls to `/#book`.
+- Why Dobrevo Emails is a white section. A comparison table sits on the left: seven supplied criteria, a midnight-and-gold Dobrevo column, and an Other agencies column. While `developmentMode` is true the preview shows a green tick and a red cross on every row. That is a demonstration state. When `developmentMode` is false the other-agencies cell falls back to “Varies”, so the crosses cannot ship as an unqualified claim by turning the preview off. The 30–90 day row stays a target. The supplied paragraphs and “Speak with our team today” sit on the right.
+- Case studies open with the eyebrow “Our Case Studies” and the supplied headline. Three pillars share the Dobrevo palette: midnight for a closed pillar, royal blue with a gold rule for the open one. The open pillar is about three fifths of the row and the other two about one fifth each. A closed pillar shows the product image and the brand name, set horizontally. Hover, focus, or a click opens another pillar. The row keeps its height. Below 980px the pillars stack and each study is fully readable. “Book a meeting” and “See all case studies” sit under the row. The headline still needs real case studies before public use. That requirement is recorded in `PLACEHOLDERS.md`, not as a badge on the page.
 - The directory is `/case-studies`. A study is `/case-studies/:slug`. `/work` and `/work/:slug` redirect there. Each study page has a hero, the challenge, the strategy, implementation, illustrative results, the brand’s concept emails, a conclusion, and a booking button back to `/#book`.
-- Motion: the figure arrives once, and a narrow highlight crosses the envelope. Sections reveal as they enter. Reduced motion disables all of it. The static frame is the design. Smooth scroll is turned off for reduced motion. No scroll hijacking.
+- Type: Plus Jakarta Sans and Manrope stay. Eyebrows are 0.84rem, weight 700. The wordmark is 1.68rem. Navigation links are 1.05rem, weight 700. Hero support copy is 1.22rem at 1.65 line height. Operating-principle titles are 1.5rem and their descriptions 1.08rem. Comparison headers and case-study headlines sit a step above body copy. Small gold text on ivory is still avoided.
+- Motion: the figure arrives once, and a narrow highlight crosses the envelope. Sections reveal as they enter. The gallery drag can ease out with a short, restrained glide. Reduced motion disables the glide, the reveal, and the pillar transition. The static frame is the design. Smooth scroll is turned off for reduced motion. Vertical page scrolling is not captured by the gallery.
 
 ## 6. Navigation
 
@@ -138,7 +139,7 @@ Sticky mast: development banner plus the bar.
 - FAQ → `/#faq`
 - Book a meeting → `/#book`
 
-Below 980px the links collapse into a menu. Escape closes it. The directory is linked from the hero (“Explore case studies”), the case studies section, and the footer, not from the bar, so the bar scrolls. The directory address is `/case-studies`.
+The wordmark is typography only, set at 1.68rem, with the links at 1.05rem and a gold booking button. The bar stays a single line on desktop. Below 980px the links collapse into a menu. Escape closes it. The directory is linked from the hero (“Explore case studies”), the case studies section, and the footer, not from the bar, so the bar scrolls. The directory address is `/case-studies`.
 
 ## 7. Development mode
 
@@ -147,8 +148,8 @@ Below 980px the links collapse into a menu. Escape closes it. The directory is l
 While it is true:
 
 - `noindex, nofollow` is set in `index.html` and reinforced at runtime.
-- A royal banner states that the preview is not for public deployment.
-- Sample brands and metrics are flagged.
+- A royal banner states that the preview is not for public deployment. That banner is the identification for sample brands, unverified figures, and the demonstration comparison. The designed sections do not repeat it as inline badges.
+- The comparison table’s red crosses exist only in this preview. See `PLACEHOLDERS.md`.
 
 Do not deploy publicly during this stage. Do not set `developmentMode` to false until `PLACEHOLDERS.md` is cleared.
 
@@ -161,7 +162,7 @@ Until that copy arrives, open slots are marked `data-copy-slot` and labelled “
 ## 9. Technical decisions
 
 - Vite, React 19, TypeScript, React Router. No framework change.
-- Routes: `/`, `/work`, `/work/:slug`, `/legal/:page`.
+- Routes: `/`, `/case-studies`, `/case-studies/:slug`, `/legal/:page`. `/work` and `/work/:slug` redirect to the case-study routes.
 - Old `/process`, `/about`, `/contact`, and `/careers` redirect to the matching section or home.
 - The production build still writes an `index.html` per route so static hosts can open them.
 - Replaceable content: `src/config.ts`, `src/content/samples.ts`, `src/content/legal.ts`.
@@ -194,3 +195,7 @@ The palette is deeper midnight, richer royal planes, a vibrant royal accent, and
 ### Stage 6
 
 Section boundaries are straight. Services, Why Dobrevo Emails, and the case studies are written. The case studies are three expanding pillars and a directory at `/case-studies`, with one page per fictional brand. Booking, FAQ, and the footer still wait for their supplied copy.
+
+### Stage 7
+
+The email gallery is now the full-width continuation of the midnight hero: no heading, no cards, no captions, drag and arrow keys, hidden scrollbar. Philosophy panels, the navigation, and the supporting type are heavier. Services is one midnight field, with red crosses on the exclusions. The comparison table uses green ticks and red crosses as a development-only demonstration, and falls back to “Varies” when development mode is off. Case-study pillars use the Dobrevo palette at about 60/20/20, with the eyebrow “Our Case Studies”. Inline development badges are removed from the composition. The preview banner, `noindex`, and `PLACEHOLDERS.md` still carry that identification. Booking, FAQ, and the footer still wait for Prompt 4.
